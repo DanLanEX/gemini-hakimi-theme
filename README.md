@@ -28,50 +28,28 @@
 <a id="效果预览"></a>
 ## 效果预览
 
-首屏优先展示轻量化原图（总计 `~200 KB` 秒开，像素版支持直接循环眨眼摇尾动画）：
+以下展示全部 **3 套预设 × 深/浅双模式** 内置壁纸与动效直览（像素版与 Live 版均支持直接循环播放）：
+
+### Home 首页壁纸（静态 & 16-bit 像素动效）
 
 | 深空星夜（Dark） | 薰衣草晨光（Light） |
 | :---: | :---: |
 | <img src="assets/home-dark.webp" alt="Gemini Hakimi Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 高清静态首页（16:9）</sub> | <img src="assets/home-light.webp" alt="Gemini Hakimi Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 高清静态首页（16:9）</sub> |
 | <img src="assets/home-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 眨眼摇尾动效</sub> | <img src="assets/home-pixel-light.webp" alt="Gemini Hakimi Pixel Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 眨眼摇尾动效</sub> |
 
-<details>
-  <summary><strong>展开查看：Chat 伴读壁纸预览（静态 &amp; 16-bit 像素动态）</strong></summary>
-  <br/>
-  <table>
-    <tr>
-      <th align="center">深空星夜（Dark）</th>
-      <th align="center">薰衣草晨光（Light）</th>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-dark.webp" alt="Gemini Hakimi Dark Chat" width="100%" /><br/><sub>4:3 高清静态伴读（右下安全区）</sub></td>
-      <td align="center"><img src="assets/chat-light.webp" alt="Gemini Hakimi Light Chat" width="100%" /><br/><sub>4:3 高清静态伴读（右下安全区）</sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Chat" width="100%" /><br/><sub>16-bit 无损像素眨眼摇尾伴读</sub></td>
-      <td align="center"><img src="assets/chat-pixel-light.webp" alt="Gemini Hakimi Pixel Light Chat" width="100%" /><br/><sub>16-bit 无损像素眨眼摇尾伴读</sub></td>
-    </tr>
-  </table>
-</details>
+### Chat 伴读壁纸（静态 & 16-bit 像素动效）
 
-<details>
-  <summary><strong>展开查看：Gemini Hakimi Live 24fps 高清动态版预览（单张约 3.5 MB，按需加载）</strong></summary>
-  <br/>
-  <table>
-    <tr>
-      <th align="center">深空星夜（Dark Live）</th>
-      <th align="center">薰衣草晨光（Light Live）</th>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub></td>
-      <td align="center"><img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub></td>
-      <td align="center"><img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub></td>
-    </tr>
-  </table>
-</details>
+| 深空星夜（Dark） | 薰衣草晨光（Light） |
+| :---: | :---: |
+| <img src="assets/chat-dark.webp" alt="Gemini Hakimi Dark Chat" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 4:3 高清静态伴读（右下安全区）</sub> | <img src="assets/chat-light.webp" alt="Gemini Hakimi Light Chat" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 4:3 高清静态伴读（右下安全区）</sub> |
+| <img src="assets/chat-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Chat" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 无损像素眨眼摇尾伴读</sub> | <img src="assets/chat-pixel-light.webp" alt="Gemini Hakimi Pixel Light Chat" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 无损像素眨眼摇尾伴读</sub> |
+
+### Gemini Hakimi Live（1080p 24fps 高清无缝动态）
+
+| 深空星夜（Dark Live） | 薰衣草晨光（Light Live） |
+| :---: | :---: |
+| <img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub> | <img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub> |
+| <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> |
 
 > 提示：以上为内置壁纸与动效直览；安装后在 Antigravity 中打开 **New chat** 与对话页即可体验完整界面配色、微透明卡片与 `chatColumn` 阅读列流星装饰。
 

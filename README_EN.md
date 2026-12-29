@@ -28,50 +28,28 @@
 <a id="preview"></a>
 ## Preview
 
-Lightweight previews load first (`~200 KB` total; pixel variants animate live with blinking and tail-wagging):
+All **3 presets × Dark & Light** bundled wallpapers and live animations are shown below (both Pixel and Live variants loop directly in your browser):
+
+### Home Wallpapers (Static & 16-bit Pixel)
 
 | Dark Mode | Light Mode |
 | :---: | :---: |
 | <img src="assets/home-dark.webp" alt="Gemini Hakimi Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · HD Static Home (16:9)</sub> | <img src="assets/home-light.webp" alt="Gemini Hakimi Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · HD Static Home (16:9)</sub> |
 | <img src="assets/home-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit Animated Pixel</sub> | <img src="assets/home-pixel-light.webp" alt="Gemini Hakimi Pixel Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit Animated Pixel</sub> |
 
-<details>
-  <summary><strong>Expand: Chat Wallpaper Previews (Static &amp; 16-bit Pixel)</strong></summary>
-  <br/>
-  <table>
-    <tr>
-      <th align="center">Dark Mode</th>
-      <th align="center">Light Mode</th>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-dark.webp" alt="Gemini Hakimi Dark Chat" width="100%" /><br/><sub>4:3 Static Companion (bottom-right safe zone)</sub></td>
-      <td align="center"><img src="assets/chat-light.webp" alt="Gemini Hakimi Light Chat" width="100%" /><br/><sub>4:3 Static Companion (bottom-right safe zone)</sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Chat" width="100%" /><br/><sub>16-bit Lossless Animated Pixel Companion</sub></td>
-      <td align="center"><img src="assets/chat-pixel-light.webp" alt="Gemini Hakimi Pixel Light Chat" width="100%" /><br/><sub>16-bit Lossless Animated Pixel Companion</sub></td>
-    </tr>
-  </table>
-</details>
+### Chat Companion Wallpapers (Static & 16-bit Pixel)
 
-<details>
-  <summary><strong>Expand: Gemini Hakimi Live 24fps HD Animated Previews (~3.5 MB each, lazy-loaded)</strong></summary>
-  <br/>
-  <table>
-    <tr>
-      <th align="center">Dark Live</th>
-      <th align="center">Light Live</th>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub></td>
-      <td align="center"><img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub></td>
-    </tr>
-    <tr>
-      <td align="center"><img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub></td>
-      <td align="center"><img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub></td>
-    </tr>
-  </table>
-</details>
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| <img src="assets/chat-dark.webp" alt="Gemini Hakimi Dark Chat" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 4:3 Static Companion (bottom-right safe zone)</sub> | <img src="assets/chat-light.webp" alt="Gemini Hakimi Light Chat" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 4:3 Static Companion (bottom-right safe zone)</sub> |
+| <img src="assets/chat-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Chat" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit Lossless Animated Pixel Companion</sub> | <img src="assets/chat-pixel-light.webp" alt="Gemini Hakimi Pixel Light Chat" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit Lossless Animated Pixel Companion</sub> |
+
+### Gemini Hakimi Live (1080p 24fps Seamless Animated)
+
+| Dark Live | Light Live |
+| :---: | :---: |
+| <img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub> | <img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub> |
+| <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> |
 
 > Note: These show the bundled wallpaper and animation assets directly. Install the theme and open **New chat** or a conversation in Antigravity to see the full palette, softly translucent cards, and animated `chatColumn` rails.
 
