@@ -65,13 +65,22 @@
 <a id="快速安装"></a>
 ## 快速安装
 
-### 方式一：Antigravity CLI 一键安装（推荐 · 跨平台通用）
+### 方式一：直接发给 Antigravity，让 AI 帮你装（最省事 · 推荐）
+
+在 Antigravity 对话框里直接发送下面这段话，Agent 会自动完成拉取、校验与安装：
+
+```text
+帮我安装这个 Google Antigravity 主题插件：https://github.com/DanLanEX/gemini-hakimi-theme
+请优先尝试 agy plugin install，如果失败再从 Releases 下载最新版 ZIP（或 git clone）安装到 ~/.gemini/config/plugins/gemini-hakimi-theme/。
+```
+
+### 方式二：Antigravity CLI 一键安装（跨平台通用）
 
 ```bash
 agy plugin install https://github.com/DanLanEX/gemini-hakimi-theme
 ```
 
-### 方式二：macOS / Linux 本地校验并同步
+### 方式三：macOS / Linux 本地校验并同步
 
 ```bash
 git clone https://github.com/DanLanEX/gemini-hakimi-theme.git
@@ -82,7 +91,7 @@ cd gemini-hakimi-theme
 `scripts/sync.sh` 会自动校验 `plugin.json`、图标、6 套 JSONC 主题与全部壁纸资源，再同步至 `~/.gemini/config/plugins/gemini-hakimi-theme/`。
 
 <details>
-  <summary><strong>方式三：Windows（PowerShell 手动安装）</strong></summary>
+  <summary><strong>方式四：Windows（PowerShell 手动安装）</strong></summary>
   <br/>
 
 ```powershell

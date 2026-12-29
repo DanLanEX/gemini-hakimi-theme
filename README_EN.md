@@ -65,13 +65,22 @@ In-app screenshots are shown first, followed by all **3 presets × Dark & Light*
 <a id="quick-install"></a>
 ## Quick Install
 
-### Option 1: Antigravity CLI (Recommended · Cross-Platform)
+### Option 1: Ask Antigravity to Install It (Easiest · Recommended)
+
+Simply paste this prompt into an Antigravity chat and let the agent fetch and install the plugin for you:
+
+```text
+Please install this Google Antigravity theme plugin for me: https://github.com/DanLanEX/gemini-hakimi-theme
+Try `agy plugin install` first; if that fails, download the latest Release ZIP (or clone the repo) and install it into `~/.gemini/config/plugins/gemini-hakimi-theme/`.
+```
+
+### Option 2: Antigravity CLI (Cross-Platform)
 
 ```bash
 agy plugin install https://github.com/DanLanEX/gemini-hakimi-theme
 ```
 
-### Option 2: macOS / Linux (Validate &amp; Sync Script)
+### Option 3: macOS / Linux (Validate &amp; Sync Script)
 
 ```bash
 git clone https://github.com/DanLanEX/gemini-hakimi-theme.git
@@ -82,7 +91,7 @@ cd gemini-hakimi-theme
 `scripts/sync.sh` validates `plugin.json`, the icon, all 6 JSONC themes, and every wallpaper asset before syncing into `~/.gemini/config/plugins/gemini-hakimi-theme/`.
 
 <details>
-  <summary><strong>Option 3: Windows (PowerShell Manual Copy)</strong></summary>
+  <summary><strong>Option 4: Windows (PowerShell Manual Copy)</strong></summary>
   <br/>
 
 ```powershell
