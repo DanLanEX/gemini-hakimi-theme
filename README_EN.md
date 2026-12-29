@@ -28,7 +28,14 @@
 <a id="preview"></a>
 ## Preview
 
-All **3 presets × Dark & Light** bundled wallpapers and live animations are shown below (both Pixel and Live variants loop directly in your browser):
+In-app screenshots are shown first, followed by all **3 presets × Dark & Light** bundled wallpapers and live animations (both Pixel and Live variants loop directly in your browser):
+
+### In-App Screenshots (Google Antigravity)
+
+| Dark HD Static (`Gemini Hakimi Dark`) | Light 16-bit Pixel (`Gemini Hakimi Pixel Light`) |
+| :---: | :---: |
+| <img src="docs/screenshots/app-dark-home.jpg" alt="Antigravity Dark Home Screenshot" width="100%" /><br/><sub>Home · Deep-space backdrop with translucent greeting pill &amp; composer</sub> | <img src="docs/screenshots/app-pixel-light-home.jpg" alt="Antigravity Pixel Light Home Screenshot" width="100%" /><br/><sub>Home · Lavender morning pixel nebula &amp; softly translucent cards</sub> |
+| <img src="docs/screenshots/app-dark-chat.jpg" alt="Antigravity Dark Chat Screenshot" width="100%" /><br/><sub>Chat · Vector starlight `chatColumn` rails &amp; high-contrast typography</sub> | <img src="docs/screenshots/app-pixel-light-chat.jpg" alt="Antigravity Pixel Light Chat Screenshot" width="100%" /><br/><sub>Chat · Pixel-art `chatColumn` rails &amp; bottom-right companion safe zone</sub> |
 
 ### Home Wallpapers (Static & 16-bit Pixel)
 
@@ -51,7 +58,7 @@ All **3 presets × Dark & Light** bundled wallpapers and live animations are sho
 | <img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub> | <img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 Seamless Looping WebP</sub> |
 | <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> |
 
-> Note: These show the bundled wallpaper and animation assets directly. Install the theme and open **New chat** or a conversation in Antigravity to see the full palette, softly translucent cards, and animated `chatColumn` rails.
+> Note: The three sections above show the bundled wallpaper and animation assets directly. Install the theme to enjoy the full palette, softly translucent cards, and `chatColumn` rails shown in the in-app screenshots at the top.
 
 ---
 
@@ -136,6 +143,8 @@ gemini-hakimi-theme/
 │   ├── home-pixel-{dark,light}.webp        # 16-bit pixel animated Home wallpapers
 │   ├── chat-pixel-{dark,light}.webp        # 16-bit pixel animated Chat wallpapers
 │   └── chat-column-pixel-{dark,light}.svg  # 16-bit pixel reading-column overlays
+├── docs/
+│   └── screenshots/                        # In-app README screenshots (excluded from plugin sync)
 ├── scripts/
 │   └── sync.sh                             # Validation & local install script
 ├── LICENSE                                 # Official CC BY-NC-SA 4.0 full legal text

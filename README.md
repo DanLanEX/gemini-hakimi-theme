@@ -28,7 +28,14 @@
 <a id="效果预览"></a>
 ## 效果预览
 
-以下展示全部 **3 套预设 × 深/浅双模式** 内置壁纸与动效直览（像素版与 Live 版均支持直接循环播放）：
+以下先展示 Antigravity 实机界面效果，其后为全部 **3 套预设 × 深/浅双模式** 内置壁纸与动效直览（像素版与 Live 版均支持直接循环播放）：
+
+### Antigravity 实机效果（UI 实拍）
+
+| 暗黑高清静态（Gemini Hakimi Dark） | 明亮 16-bit 像素（Gemini Hakimi Pixel Light） |
+| :---: | :---: |
+| <img src="docs/screenshots/app-dark-home.jpg" alt="Antigravity Dark Home Screenshot" width="100%" /><br/><sub>Home 首页 · 深空星夜 + 微透明欢迎气泡与输入框</sub> | <img src="docs/screenshots/app-pixel-light-home.jpg" alt="Antigravity Pixel Light Home Screenshot" width="100%" /><br/><sub>Home 首页 · 薰衣草晨光像素星云与微透明卡片</sub> |
+| <img src="docs/screenshots/app-dark-chat.jpg" alt="Antigravity Dark Chat Screenshot" width="100%" /><br/><sub>Chat 对话页 · 矢量星辰 `chatColumn` 装饰轨与高对比度排版</sub> | <img src="docs/screenshots/app-pixel-light-chat.jpg" alt="Antigravity Pixel Light Chat Screenshot" width="100%" /><br/><sub>Chat 对话页 · 像素风 `chatColumn` 装饰轨与右下伴读安全区</sub> |
 
 ### Home 首页壁纸（静态 & 16-bit 像素动效）
 
@@ -51,7 +58,7 @@
 | <img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub> | <img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub> |
 | <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> |
 
-> 提示：以上为内置壁纸与动效直览；安装后在 Antigravity 中打开 **New chat** 与对话页即可体验完整界面配色、微透明卡片与 `chatColumn` 阅读列流星装饰。
+> 提示：以上三组为内置壁纸与动效原图直览；安装后即可在 Antigravity 的 **New chat** 与对话页中体验顶部实拍所示的完整配色、微透明卡片与 `chatColumn` 装饰轨效果。
 
 ---
 
@@ -136,6 +143,8 @@ gemini-hakimi-theme/
 │   ├── home-pixel-{dark,light}.webp        # 16-bit 像素眨眼摇尾首页
 │   ├── chat-pixel-{dark,light}.webp        # 16-bit 像素眨眼摇尾伴读
 │   └── chat-column-pixel-{dark,light}.svg  # 16-bit 像素阅读列装饰
+├── docs/
+│   └── screenshots/                        # README 用实机界面截图（不打包进本地插件）
 ├── scripts/
 │   └── sync.sh                             # 全量预检与本地同步脚本
 ├── LICENSE                                 # CC BY-NC-SA 4.0 官方完整英文文本
