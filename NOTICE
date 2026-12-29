@@ -1,0 +1,54 @@
+Gemini Hakimi Theme — 版权声明、署名与使用须知（NOTICE）
+============================================================
+
+本仓库遵循 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+（知识共享 署名 - 非商业性使用 - 相同方式共享 4.0 国际许可协议，简称 CC BY-NC-SA 4.0）。
+完整官方英文法律文本请参阅仓库根目录下的 LICENSE 文件：
+- 官方协议摘要（中文）：https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+- 官方协议摘要（英文）：https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+一、核心许可条款（CC BY-NC-SA 4.0）
+------------------------------------------------------------
+1. 署名（BY）：使用、修改或再分发本仓库内容时，须保留下列原始来源与作者署名，
+   并注明是否进行了修改。
+2. 非商业性使用（NC）：严禁将本仓库的主题配色、壁纸插画、动效或相关衍生素材
+   用于任何商业用途（包括但不限于售卖、商用分发、付费打包等）。
+3. 相同方式共享（SA）：基于本仓库进行二次创作并公开发布的作品，必须继续采用
+   CC BY-NC-SA 4.0 协议发布。
+
+二、原始版权与标准化设定署名
+------------------------------------------------------------
+- 角色原始设计与形象著作权归原作者 **ZipZipPipe（胖次狐，Bilibili UID: 4168597）** 所有。
+- 标准化设定参考：**lmy414/ai-chan-sheets**
+  https://github.com/lmy414/ai-chan-sheets （CC BY-NC-SA 4.0）
+- 主题插件设计与打包作者：**DanLanEX**
+  https://github.com/DanLanEX/gemini-hakimi-theme
+
+三、AI 辅助二创透明说明
+------------------------------------------------------------
+本主题包中的壁纸与部分动效素材为基于上述公开角色设定的 AI 辅助非商业二次创作；
+插件徽章（assets/logo.svg）与阅读列装饰（assets/chat-column-*.svg）为手工编写的原创矢量图形。
+
+四、权利方联系即下架声明
+------------------------------------------------------------
+如原作者、版权方或相关权利人认为本仓库中的任何内容存在不妥、署名疏漏或侵权风险，
+请通过 GitHub Issue（https://github.com/DanLanEX/gemini-hakimi-theme/issues）联系维护者；
+核实后我们将第一时间配合修改或下架处理。
+
+五、非官方与无背书声明
+------------------------------------------------------------
+本项目为社区非官方同人美化主题，与 Google / Gemini 无任何官方隶属、授权或背书关系，
+亦不代表原作者 ZipZipPipe 的立场或背书。仅供个人学习、桌面美化与非商业社区交流使用。
+
+------------------------------------------------------------
+English Summary
+------------------------------------------------------------
+This unofficial fan theme is licensed under CC BY-NC-SA 4.0 (see LICENSE).
+- Original character design & copyright: ZipZipPipe (Bilibili UID: 4168597).
+- Standardized character sheet reference: lmy414/ai-chan-sheets (CC BY-NC-SA 4.0).
+- Non-commercial use only; derivatives must be shared under CC BY-NC-SA 4.0.
+- Wallpapers and certain animations are AI-assisted non-commercial fan works based on
+  public character sheets. Original SVG icons/rails are hand-authored.
+- Takedown requests: please open an issue at
+  https://github.com/DanLanEX/gemini-hakimi-theme/issues.
+- Not affiliated with, endorsed by, or sponsored by Google / Gemini.

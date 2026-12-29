@@ -1,0 +1,71 @@
+{
+  // Gemini 哈基米主题 · 浅色模式（极浅薰衣草云白 + 珠光紫 + 深品红/琥珀金异瞳点缀）
+  // 与深色主题共用 label，可在 Antigravity 明暗模式间自动配对切换
+  "id": "gemini-hakimi-light",
+  "label": "Gemini Hakimi",
+  "mode": "light",
+  "seeds": {
+    // 核心种子色（仅允许 6 位不透明 hex）
+    "background": "#F7F5FD",        // 极浅薰衣草云白底色
+    "foreground": "#241E3D",        // 深藏青墨色正文（对比度 14.63:1）
+    "primary": "#6E4EC9",           // 哈基米主紫（略微压深确保白字清晰 5.84:1）
+    "primaryForeground": "#FFFFFF", // 纯白按钮文字
+    "codeForeground": "#5D3DB8",    // 薰衣草深紫行内代码（对比度 6.88:1）
+
+    // 扩展表面色与状态色
+    "sidebar": "#EFEBF9",           // 浅薰衣草侧边栏
+    "card": "#FFFFFFD6",            // 84% 温和微透明洁白荷叶边卡片（强对比模式由 cardStrong 回退实心）
+    "homeGlow": "#7B5CD638",        // 首页柔紫晨光光晕
+    "border": "#5D46A826",          // 淡紫发丝线
+    "cardBorder": "#5D46A833",      // 卡片边框
+    "link": "#3861C9",              // 钴蓝星光链接
+    "success": "#167A5B",           // 深翠薄荷绿
+    "warning": "#9E6300",           // 琥珀星金色（右眼呼应）
+    "error": "#C42562",             // 深品红色（左眼呼应）
+
+    // Strong contrast 强对比模式覆写
+    "sidebarStrong": "#E6E0F7",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#4B35944D",
+    "cardBorderStrong": "#4B359466"
+  },
+  // Prism 18 种语法高亮（全部通过浅底 WCAG AA 校验）
+  "syntax": {
+    "comment": "#6D6491",
+    "punctuation": "#5A527A",
+    "property": "#2B56B8",
+    "deleted": "#C2275E",
+    "inserted": "#157556",
+    "tag": "#B83376",
+    "constant": "#995C00",
+    "number": "#A35A00",
+    "string": "#17755E",
+    "attrName": "#6E3EC2",
+    "builtin": "#1D6799",
+    "operator": "#9E3B8A",
+    "variable": "#241E3D",
+    "attrValue": "#17755E",
+    "keyword": "#683EC4",
+    "function": "#2A56BF",
+    "className": "#945B00",
+    "regex": "#BA2D6E"
+  },
+  // 三层壁纸配置（高清静态版）：Home 与 Chat 均使用锐利静态原画 WebP，搭配流星流光 SVG
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.webp",
+      "rendering": "auto",
+      "opacity": 0.88
+    },
+    "chat": {
+      "src": "assets/chat-light.webp",
+      "rendering": "auto",
+      "opacity": 0.26
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.58
+    }
+  }
+}

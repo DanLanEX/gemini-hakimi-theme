@@ -1,0 +1,63 @@
+{
+  // Gemini 哈基米主题 · 16-bit 像素动态版（浅色）
+  "id": "gemini-hakimi-pixel-light",
+  "label": "Gemini Hakimi Pixel",
+  "mode": "light",
+  "seeds": {
+    "background": "#F7F5FD",
+    "foreground": "#241E3D",
+    "primary": "#6E4EC9",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#5D3DB8",
+    "sidebar": "#EFEBF9",
+    "card": "#FFFFFFD6", // 84% 温和微透明卡片与弹出框底色（强对比模式由 cardStrong 回退实心）
+    "homeGlow": "#7B5CD638",
+    "border": "#5D46A826",
+    "cardBorder": "#5D46A833",
+    "link": "#3861C9",
+    "success": "#167A5B",
+    "warning": "#9E6300",
+    "error": "#C42562",
+    "sidebarStrong": "#E6E0F7",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#4B35944D",
+    "cardBorderStrong": "#4B359466"
+  },
+  "syntax": {
+    "comment": "#6D6491",
+    "punctuation": "#5A527A",
+    "property": "#2B56B8",
+    "deleted": "#C2275E",
+    "inserted": "#157556",
+    "tag": "#B83376",
+    "constant": "#995C00",
+    "number": "#A35A00",
+    "string": "#17755E",
+    "attrName": "#6E3EC2",
+    "builtin": "#1D6799",
+    "operator": "#9E3B8A",
+    "variable": "#241E3D",
+    "attrValue": "#17755E",
+    "keyword": "#683EC4",
+    "function": "#2A56BF",
+    "className": "#945B00",
+    "regex": "#BA2D6E"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-pixel-light.webp",
+      "rendering": "pixelated",
+      "opacity": 0.88
+    },
+    "chat": {
+      "src": "assets/chat-pixel-light.webp",
+      "rendering": "pixelated",
+      "opacity": 0.28
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-pixel-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.60
+    }
+  }
+}

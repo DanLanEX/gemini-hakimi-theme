@@ -1,0 +1,66 @@
+{
+  // Gemini 哈基米主题 · 全动态 Live 版（深色）
+  // Home 与 Chat 双层均启用无缝循环动态星光 WebP，氛围感拉满
+  "id": "gemini-hakimi-live-dark",
+  "label": "Gemini Hakimi Live",
+  "mode": "dark",
+  "seeds": {
+    "background": "#12111E",
+    "foreground": "#ECE9FA",
+    "primary": "#9D82FF",
+    "primaryForeground": "#121022",
+    "codeForeground": "#D9C7FF",
+    "sidebar": "#0D0C17",
+    "card": "#1A182BCC", // 80% 温和微透明卡片与弹出框底色（强对比模式由 cardStrong 回退实心）
+    "homeGlow": "#7B5CD655",
+    "border": "#A992FF26",
+    "cardBorder": "#B8A4FF33",
+    "link": "#8BB8FF",
+    "success": "#6FE3B5",
+    "warning": "#F7C86A",
+    "error": "#FF759F",
+    "sidebarStrong": "#090811",
+    "cardStrong": "#201D36",
+    "borderStrong": "#B8A4FF4D",
+    "cardBorderStrong": "#CBB8FF66"
+  },
+  "syntax": {
+    "comment": "#8E87B5",
+    "punctuation": "#B6AFD6",
+    "property": "#98C4FF",
+    "deleted": "#FF7A9E",
+    "inserted": "#74E3B8",
+    "tag": "#F48CC2",
+    "constant": "#F7CA6E",
+    "number": "#F5BE6B",
+    "string": "#8BE3C8",
+    "attrName": "#D0B3FF",
+    "builtin": "#7CC8FF",
+    "operator": "#E5A0D8",
+    "variable": "#ECE9FA",
+    "attrValue": "#94E2C6",
+    "keyword": "#C19CFF",
+    "function": "#8BB9FF",
+    "className": "#FAD17A",
+    "regex": "#FF9EC4"
+  },
+  "wallpapers": {
+    "home": {
+      // 1080p 源片 + 0.5s 交叉叠化无缝循环高清动态 WebP（吃满 3.85 MiB 锐度预算）
+      "src": "assets/home-dark-omni.webp",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      // 1080p 源片裁回 4:3 + 0.5s 交叉叠化无缝循环高清伴读 WebP
+      "src": "assets/chat-dark-omni.webp",
+      "rendering": "auto",
+      "opacity": 0.24
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.62
+    }
+  }
+}

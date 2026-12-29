@@ -1,0 +1,185 @@
+<div align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="Gemini Hakimi Theme Logo" />
+  <h1>Gemini Hakimi Theme</h1>
+  <p>为 <strong>Google Antigravity</strong> 打造的 <strong>Gemini 娘（哈基米）</strong> 双模式 UI 主题插件<br/>高清静态 · 1080p 无缝动态 · 16-bit 眨眼摇尾像素 · 温和微透明卡片</p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Antigravity-Theme%20Plugin-9D82FF?style=flat-square" alt="Antigravity Theme Plugin" />
+    <img src="https://img.shields.io/badge/Presets-3%20Pairs%20%C2%B7%206%20Themes-6E4EC9?style=flat-square" alt="3 Presets 6 Themes" />
+    <img src="https://img.shields.io/badge/Contrast-WCAG%20AA-6FE3B5?style=flat-square&labelColor=12111E" alt="WCAG AA" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-FF759F?style=flat-square" alt="CC BY-NC-SA 4.0" /></a>
+  </p>
+
+  <p>
+    <strong>简体中文</strong> | <a href="README_EN.md">English</a>
+    &nbsp;·&nbsp;
+    <a href="#效果预览">效果预览</a>
+    &nbsp;·&nbsp;
+    <a href="#快速安装">快速安装</a>
+    &nbsp;·&nbsp;
+    <a href="#预设一览">预设一览</a>
+    &nbsp;·&nbsp;
+    <a href="#署名与合规声明">版权说明</a>
+  </p>
+</div>
+
+---
+
+<a id="效果预览"></a>
+## 效果预览
+
+首屏优先展示轻量化原图（总计 `~200 KB` 秒开，像素版支持直接循环眨眼摇尾动画）：
+
+| 深空星夜（Dark） | 薰衣草晨光（Light） |
+| :---: | :---: |
+| <img src="assets/home-dark.webp" alt="Gemini Hakimi Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 高清静态首页（16:9）</sub> | <img src="assets/home-light.webp" alt="Gemini Hakimi Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi</strong> · 高清静态首页（16:9）</sub> |
+| <img src="assets/home-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 眨眼摇尾动效</sub> | <img src="assets/home-pixel-light.webp" alt="Gemini Hakimi Pixel Light Home" width="100%" /><br/><sub><strong>Gemini Hakimi Pixel</strong> · 16-bit 眨眼摇尾动效</sub> |
+
+<details>
+  <summary><strong>展开查看：Chat 伴读壁纸预览（静态 &amp; 16-bit 像素动态）</strong></summary>
+  <br/>
+  <table>
+    <tr>
+      <th align="center">深空星夜（Dark）</th>
+      <th align="center">薰衣草晨光（Light）</th>
+    </tr>
+    <tr>
+      <td align="center"><img src="assets/chat-dark.webp" alt="Gemini Hakimi Dark Chat" width="100%" /><br/><sub>4:3 高清静态伴读（右下安全区）</sub></td>
+      <td align="center"><img src="assets/chat-light.webp" alt="Gemini Hakimi Light Chat" width="100%" /><br/><sub>4:3 高清静态伴读（右下安全区）</sub></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="assets/chat-pixel-dark.webp" alt="Gemini Hakimi Pixel Dark Chat" width="100%" /><br/><sub>16-bit 无损像素眨眼摇尾伴读</sub></td>
+      <td align="center"><img src="assets/chat-pixel-light.webp" alt="Gemini Hakimi Pixel Light Chat" width="100%" /><br/><sub>16-bit 无损像素眨眼摇尾伴读</sub></td>
+    </tr>
+  </table>
+</details>
+
+<details>
+  <summary><strong>展开查看：Gemini Hakimi Live 24fps 高清动态版预览（单张约 3.5 MB，按需加载）</strong></summary>
+  <br/>
+  <table>
+    <tr>
+      <th align="center">深空星夜（Dark Live）</th>
+      <th align="center">薰衣草晨光（Light Live）</th>
+    </tr>
+    <tr>
+      <td align="center"><img src="assets/home-dark-omni.webp" alt="Gemini Hakimi Live Dark Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub></td>
+      <td align="center"><img src="assets/home-light-omni.webp" alt="Gemini Hakimi Live Light Home" width="100%" /><br/><sub>Home · 16:9 无缝循环动态 WebP</sub></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub></td>
+      <td align="center"><img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub></td>
+    </tr>
+  </table>
+</details>
+
+> 提示：以上为内置壁纸与动效直览；安装后在 Antigravity 中打开 **New chat** 与对话页即可体验完整界面配色、微透明卡片与 `chatColumn` 阅读列流星装饰。
+
+---
+
+<a id="快速安装"></a>
+## 快速安装
+
+### 方式一：Antigravity CLI 一键安装（推荐 · 跨平台通用）
+
+```bash
+agy plugin install https://github.com/DanLanEX/gemini-hakimi-theme
+```
+
+### 方式二：macOS / Linux 本地校验并同步
+
+```bash
+git clone https://github.com/DanLanEX/gemini-hakimi-theme.git
+cd gemini-hakimi-theme
+./scripts/sync.sh
+```
+
+`scripts/sync.sh` 会自动校验 `plugin.json`、图标、6 套 JSONC 主题与全部壁纸资源，再同步至 `~/.gemini/config/plugins/gemini-hakimi-theme/`。
+
+<details>
+  <summary><strong>方式三：Windows（PowerShell 手动安装）</strong></summary>
+  <br/>
+
+```powershell
+git clone https://github.com/DanLanEX/gemini-hakimi-theme.git
+cd gemini-hakimi-theme
+$target = "$env:USERPROFILE\.gemini\config\plugins\gemini-hakimi-theme"
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Copy-Item -Force plugin.json, README.md $target
+Copy-Item -Recurse -Force themes, assets $target
+```
+
+> 注意：Antigravity 要求壁纸资源为插件目录内的常规文件，不支持目录外软链接，请通过复制/同步方式安装。
+
+</details>
+
+### 启用与切换
+
+1. 打开 Antigravity 的 **Customizations / Plugins** 页面，找到 **Gemini Hakimi Theme** 并点击对应主题卡片的 **Apply**（若未立刻刷出猫耳徽章或标题，刷新或重启桌面端即可）。
+2. 随时在 **Settings > Appearance > Preset** 中切换 3 组预设（Dark/Light 自动配对），或一键恢复 `Default`。
+
+---
+
+<a id="预设一览"></a>
+## 预设一览
+
+| 预设名称 | 风格定位 | `home` 首页 | `chat` 对话区 | `chatColumn` 阅读列 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`Gemini Hakimi`** | 高清静态 | `16:9` 静态 WebP | `4:3` 静态 WebP | 流星流光 SVG |
+| **`Gemini Hakimi Live`** | 高清动态 | `1080p` 无缝循环 WebP | `4:3` 无缝循环 WebP | 流星流光 SVG |
+| **`Gemini Hakimi Pixel`** | 像素动态 | 16-bit 无损眨眼摇尾（`pixelated`） | 16-bit 无损眨眼摇尾（`pixelated`） | 像素风 `crispEdges` SVG |
+
+## 设计亮点
+
+- **Dark 深空星夜**：背景 `#12111E` · 主色 `#9D82FF` · 正文 `#ECE9FA` · 左红 `#FF759F` / 右金 `#F7C86A` 异瞳状态点缀。
+- **Light 薰衣草晨光**：背景 `#F7F5FD` · 主色 `#6E4EC9` · 正文 `#241E3D` · 深品红 `#C42562` / 琥珀金 `#9E6300`。
+- **温和微透明卡片 + 强对比兜底**：`card` 启用克制透光（Dark `#1A182BCC` ≈ `80%` / Light `#FFFFFFD6` ≈ `84%`），兼顾输入框与聊天气泡的氛围感和弹出框清晰度；开启 **Strong contrast** 时自动回退至 100% 实心的 `cardStrong`（`#201D36` / `#FFFFFF`）。
+- **WCAG AA 可读性**：正文、主按钮、行内代码、链接与全部 18 种 Prism 语法高亮均通过对比度校验。
+- **原创徽章与防遮挡布局**：`assets/logo.svg` 为手工编写的猫耳四角星徽章；`home` 避开居中问候胶囊，`chat` 右下角留白，`chatColumn` 装饰严格收在左侧 `3rem` 边栏且内置 `@media (prefers-reduced-motion: reduce)` 护眼降级。
+
+<details>
+  <summary><strong>展开查看：仓库目录结构</strong></summary>
+  <br/>
+
+```text
+gemini-hakimi-theme/
+├── plugin.json                             # 插件清单（含图标、作者与仓库地址）
+├── themes/                                 # 3 组双模式共 6 套 JSONC 主题
+│   ├── gemini-hakimi-{dark,light}.json     # 高清静态
+│   ├── gemini-hakimi-live-{dark,light}.json  # 高清动态
+│   └── gemini-hakimi-pixel-{dark,light}.json # 像素动态
+├── assets/                                 # 17 个运行时资源
+│   ├── logo.svg                            # 原创猫耳四角星矢量徽章
+│   ├── home-{dark,light}.webp              # 16:9 高清静态首页
+│   ├── chat-{dark,light}.webp              # 4:3 高清静态伴读
+│   ├── home-{dark,light}-omni.webp         # 16:9 无缝动态首页
+│   ├── chat-{dark,light}-omni.webp         # 4:3 无缝动态伴读
+│   ├── chat-column-{dark,light}.svg        # 流星流光阅读列装饰
+│   ├── home-pixel-{dark,light}.webp        # 16-bit 像素眨眼摇尾首页
+│   ├── chat-pixel-{dark,light}.webp        # 16-bit 像素眨眼摇尾伴读
+│   └── chat-column-pixel-{dark,light}.svg  # 16-bit 像素阅读列装饰
+├── scripts/
+│   └── sync.sh                             # 全量预检与本地同步脚本
+├── LICENSE                                 # CC BY-NC-SA 4.0 官方完整英文文本
+├── NOTICE                                  # 中文署名、AI 二创与下架声明
+├── README.md                               # 中文主文档（当前文件）
+└── README_EN.md                            # 英文配套文档
+```
+
+</details>
+
+---
+
+<a id="署名与合规声明"></a>
+## 署名与合规声明
+
+- **角色原始设定与形象版权**：归原作者 **ZipZipPipe（胖次狐，B 站 UID `4168597`）** 所有。
+- **标准化设定参考**：[lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 中的 `10_Gemini娘` 设定清单（遵循 **CC BY-NC-SA 4.0**）。
+- **开源许可协议**：本项目整体遵循 **[CC BY-NC-SA 4.0](LICENSE)**（署名 · 非商业性使用 · 相同方式共享），完整署名与须知请参阅 **[NOTICE](NOTICE)**。**严禁任何商业用途**，转载或再分发请保留对原作者、设定参考与本仓库的署名。
+- **AI 辅助二创说明**：壁纸与部分动效素材为基于公开角色设定的 AI 辅助非商业二次创作；`assets/logo.svg` 与 `assets/chat-column-*.svg` 为手工编写的原创矢量图形。
+- **联系即下架**：如原作者或权利方认为本仓库内容存在任何不妥或侵权风险，请通过 [GitHub Issues](https://github.com/DanLanEX/gemini-hakimi-theme/issues) 联系我们，核实后将第一时间修改或下架处理。
+- **非官方声明**：本项目为非官方同人美化主题，与 Google / Gemini 无任何官方隶属、授权或背书关系，亦不代表原作者立场或背书。
+
+<p align="center">
+  <sub>如果哈基米陪你写代码还算开心，欢迎点一颗 ⭐ Star 或在 <a href="https://github.com/DanLanEX/gemini-hakimi-theme/issues">Issues</a> 留言建议！</sub>
+</p>

@@ -1,0 +1,10 @@
+{
+  "name": "gemini-hakimi-theme",
+  "displayName": "Gemini Hakimi Theme",
+  "version": "1.0.0",
+  "description": "Gemini 娘（哈基米）双模式主题插件（3 组精简预设共 6 套 Dark/Light 主题）：高清静态 Gemini Hakimi、1080p 无缝高清动态 Gemini Hakimi Live、16-bit 眨眼摇尾像素动态 Gemini Hakimi Pixel。角色原设致谢 ZipZipPipe（CC BY-NC-SA 4.0 非商用）。",
+  "logo": "assets/logo.svg",
+  "author": "DanLanEX",
+  "homepage": "https://github.com/DanLanEX/gemini-hakimi-theme",
+  "repository": "https://github.com/DanLanEX/gemini-hakimi-theme"
+}

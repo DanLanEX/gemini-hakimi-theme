@@ -1,0 +1,6 @@
+# macOS / Python / 临时文件忽略规则
+.DS_Store
+__pycache__/
+*.pyc
+tmp/
+*.tmp
