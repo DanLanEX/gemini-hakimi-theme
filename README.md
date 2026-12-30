@@ -1,9 +1,10 @@
 <div align="center">
   <img src="assets/logo.svg" width="96" height="96" alt="Gemini Hakimi Theme Logo" />
   <h1>Gemini Hakimi Theme</h1>
-  <p>为 <strong>Google Antigravity</strong> 打造的 <strong>Gemini 娘（哈基米）</strong> 双模式 UI 主题插件<br/>高清静态 · 1080p 无缝动态 · 16-bit 眨眼摇尾像素 · 温和微透明卡片</p>
+  <p>为 <strong>Google Antigravity</strong> 打造的 <strong>Gemini 娘（哈基米）</strong> 双模式 UI 主题插件<br/>100% 官方原生特性 · 零注入不改客户端 · 高清静态 / 24fps 动态 / 16-bit 像素</p>
 
   <p>
+    <img src="https://img.shields.io/badge/Official%20API-100%25%20Native%20%C2%B7%20Zero%20Injection-6FE3B5?style=flat-square&labelColor=12111E" alt="100% Official Theme API" />
     <img src="https://img.shields.io/badge/Antigravity-Theme%20Plugin-9D82FF?style=flat-square" alt="Antigravity Theme Plugin" />
     <img src="https://img.shields.io/badge/Presets-3%20Pairs%20%C2%B7%206%20Themes-6E4EC9?style=flat-square" alt="3 Presets 6 Themes" />
     <img src="https://img.shields.io/badge/Contrast-WCAG%20AA-6FE3B5?style=flat-square&labelColor=12111E" alt="WCAG AA" />
@@ -14,6 +15,8 @@
     <strong>简体中文</strong> | <a href="README_EN.md">English</a>
     &nbsp;·&nbsp;
     <a href="#效果预览">效果预览</a>
+    &nbsp;·&nbsp;
+    <a href="#安全说明">安全说明</a>
     &nbsp;·&nbsp;
     <a href="#快速安装">快速安装</a>
     &nbsp;·&nbsp;
@@ -59,6 +62,16 @@
 | <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 无缝循环动态伴读</sub> |
 
 > 提示：以上三组为内置壁纸与动效原图直览；安装后即可在 Antigravity 的 **New chat** 与对话页中体验顶部实拍所示的完整配色、微透明卡片与 `chatColumn` 装饰轨效果。
+
+---
+
+<a id="安全说明"></a>
+## 安全说明（100% 官方原生特性）
+
+- **100% 官方 Theme Plugin 规范**：仅包含声明式 `plugin.json`、`themes/*.json`（JSONC 主题配置）与 `assets/` 静态/动效素材，完全由 Antigravity 官方插件机制原生加载。
+- **零篡改、零注入、不破坏签名**：不修改 Antigravity 客户端安装包，不做任何 CSS/JS 注入、补丁或进程 Hook；客户端正常更新也不会损坏或失效。
+- **零运行期代码、不触碰账号风控**：主题本身不包含任何可执行脚本或网络请求，绝不读取 Token、不拦截接口、不触碰账号鉴权或模型配额，放心使用无需担心封号风险。
+- **全开源可审计 + 一键还原**：所有配置与素材明文开源，随时可在 **Settings > Appearance > Preset** 一键切回 `Default`，或删除插件目录彻底卸载。
 
 ---
 

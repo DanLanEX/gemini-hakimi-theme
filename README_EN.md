@@ -1,9 +1,10 @@
 <div align="center">
   <img src="assets/logo.svg" width="96" height="96" alt="Gemini Hakimi Theme Logo" />
   <h1>Gemini Hakimi Theme</h1>
-  <p>A dual-mode (Dark + Light) UI theme plugin for <strong>Google Antigravity</strong><br/>HD Static · 1080p Seamless Animated · 16-bit Animated Pixel · Soft Translucent Cards</p>
+  <p>A dual-mode (Dark + Light) UI theme plugin for <strong>Google Antigravity</strong><br/>100% Official Theme API · Zero Injection &amp; Tamper-Free · HD Static / 24fps Live / 16-bit Pixel</p>
 
   <p>
+    <img src="https://img.shields.io/badge/Official%20API-100%25%20Native%20%C2%B7%20Zero%20Injection-6FE3B5?style=flat-square&labelColor=12111E" alt="100% Official Theme API" />
     <img src="https://img.shields.io/badge/Antigravity-Theme%20Plugin-9D82FF?style=flat-square" alt="Antigravity Theme Plugin" />
     <img src="https://img.shields.io/badge/Presets-3%20Pairs%20%C2%B7%206%20Themes-6E4EC9?style=flat-square" alt="3 Presets 6 Themes" />
     <img src="https://img.shields.io/badge/Contrast-WCAG%20AA-6FE3B5?style=flat-square&labelColor=12111E" alt="WCAG AA" />
@@ -14,6 +15,8 @@
     <a href="README.md">简体中文</a> | <strong>English</strong>
     &nbsp;·&nbsp;
     <a href="#preview">Preview</a>
+    &nbsp;·&nbsp;
+    <a href="#safety">Safety</a>
     &nbsp;·&nbsp;
     <a href="#quick-install">Quick Install</a>
     &nbsp;·&nbsp;
@@ -59,6 +62,16 @@ In-app screenshots are shown first, followed by all **3 presets × Dark & Light*
 | <img src="assets/chat-dark-omni.webp" alt="Gemini Hakimi Live Dark Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> | <img src="assets/chat-light-omni.webp" alt="Gemini Hakimi Live Light Chat" width="100%" /><br/><sub>Chat · 4:3 Seamless Looping Companion</sub> |
 
 > Note: The three sections above show the bundled wallpaper and animation assets directly. Install the theme to enjoy the full palette, softly translucent cards, and `chatColumn` rails shown in the in-app screenshots at the top.
+
+---
+
+<a id="safety"></a>
+## Safety (100% Official Theme API)
+
+- **100% Official Theme Plugin Schema**: Contains only declarative `plugin.json`, `themes/*.json` (JSONC theme configs), and `assets/` media files loaded natively by Antigravity's built-in plugin engine.
+- **Zero Client Modification or Injection**: Never patches the Antigravity app bundle, injects CSS/JS, hooks processes, or breaks code signing—app updates keep working cleanly.
+- **Zero Runtime Code &amp; Account-Safe**: No executable scripts and no network calls; never touches tokens, API requests, authentication, or model quotas, so you can use it safely without ban risk.
+- **Fully Auditable &amp; One-Click Revert**: Everything is plain-text open source. Switch back to `Default` anytime in **Settings > Appearance > Preset**, or delete the plugin folder to uninstall completely.
 
 ---
 
