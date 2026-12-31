@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <!--
-    Gemini 哈基米主题 · 深色阅读列装饰层（chatColumn · 3rem 安全边栏严丝合缝版）
+    Gemini 哈基米主题 · 深色阅读列装饰层（chatColumn · 像素坐标自适应版）
     设计要点：
-    1. 左侧全部 6 组挂件严格收窄至 width="50"（贴合 Antigravity 3rem 安全边栏），绝不蹭顶格标题；
-    2. 纵向均匀排布于 y = 8..810，并收敛左侧星轨至 y = 860，避开底部悬浮输入框（y ≈ 830..985），6 组全露脸；
-    3. 右侧 y > 96 全面清空（仅右上极顶角保留紧凑四芒星与短渐隐角轨），100% 不遮挡右下角托腮哈基米；
-    4. 所有 CSS 动画均内置 @media (prefers-reduced-motion: reduce) 静态降级。
+    1. 根元素去掉 viewBox/preserveAspectRatio，直接使用真实像素坐标，彻底避免窗口非正方形时挂件被拉伸压扁；
+    2. 左侧全部 6 组挂件固定 width="36"（严格收在 3rem 安全边栏内），纵向按 y = 8 + f*(H - 120) 排布，底部预留 120px 给悬浮输入框；
+    3. 右侧仅保留右上极顶角四芒星与短渐隐角轨，不遮挡右下角托腮哈基米；
+    4. 矮窗口通过 @media (max-height) 分档隐藏挂件与导轨，避免拥挤或压到输入框；
+    5. 所有 CSS 动画均内置 @media (prefers-reduced-motion: reduce) 静态降级。
   -->
   <defs>
     <!-- 左侧主星轨竖向渐隐（y=0..860 结束，刚好停在底部输入框上方） -->
@@ -110,138 +111,164 @@
       }
       .stream-l1, .stream-l2 { animation: none; opacity: 0; }
     }
+    /* 阅读列较矮时，隐藏部分挂件，避免互相挤压或压到输入框 */
+    @media (max-height: 600px) { .slot-2, .slot-4, .slot-5 { display: none; } }
+    @media (max-height: 360px) { .slot-3, .slot-6, .rail { display: none; } }
   </style>
 
-  <!-- 左侧星轨 + 伴行虚线轨 + 双路交错流星（止于 y=860 避开底部输入框） -->
-  <line x1="10" y1="0" x2="10" y2="860" stroke="url(#edgeFadeLeftD)" stroke-width="1.2"/>
-  <line x1="18" y1="50" x2="18" y2="820" stroke="#9D82FF" stroke-width="0.7" stroke-dasharray="3 10" opacity="0.22"/>
-  <line x1="10" y1="0" x2="10" y2="860" stroke="url(#meteorPinkD)" stroke-width="1.8" stroke-linecap="round" class="stream-l1"/>
-  <line x1="18" y1="0" x2="18" y2="860" stroke="url(#meteorGoldD)" stroke-width="1.3" stroke-linecap="round" class="stream-l2"/>
+  <!-- 左侧星轨 + 双路交错流星（底部预留 120px 避开输入框；pathLength="860" 保证流星长度动画在任意高度一致） -->
+  <g class="rail" transform="translate(0,-120)">
+    <line x1="10" y1="120" x2="10" y2="100%" stroke="url(#edgeFadeLeftD)" stroke-width="1.2"/>
+    <line x1="10" y1="120" x2="10" y2="100%" stroke="url(#meteorPinkD)" stroke-width="1.8" stroke-linecap="round" pathLength="860" class="stream-l1"/>
+    <line x1="18" y1="120" x2="18" y2="100%" stroke="url(#meteorGoldD)" stroke-width="1.3" stroke-linecap="round" pathLength="860" class="stream-l2"/>
+  </g>
+  <!-- 伴行虚线轨（顶部留 50px，底部预留 160px） -->
+  <g class="rail" transform="translate(0,-160)">
+    <line x1="18" y1="210" x2="18" y2="100%" stroke="#9D82FF" stroke-width="0.7" stroke-dasharray="3 10" opacity="0.22"/>
+  </g>
 
-  <!-- 右侧仅保留右上极短渐隐角轨（y=0..140 结束） -->
-  <line x1="990" y1="0" x2="990" y2="140" stroke="url(#edgeFadeCornerD)" stroke-width="1.2"/>
+  <!-- 右侧仅保留右上极短渐隐角轨（y=0..100 结束，零线条触及人物） -->
+  <g transform="translate(-10,0)">
+    <line x1="100%" y1="0" x2="100%" y2="100" stroke="url(#edgeFadeCornerD)" stroke-width="1.2"/>
+  </g>
 
-  <!-- 顶部居中极细星芒饰条 + 异瞳双点 -->
-  <svg x="380" y="0" width="240" height="32" viewBox="0 0 240 32" preserveAspectRatio="xMidYMin meet">
-    <g opacity="0.48" class="breath-2">
-      <line x1="10" y1="12" x2="98" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
-      <line x1="142" y1="12" x2="230" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
-      <path d="M 120,4 Q 121.6,10.4 128,12 Q 121.6,13.6 120,20 Q 118.4,13.6 112,12 Q 118.4,10.4 120,4 Z" fill="url(#sparkleGradD)"/>
-      <circle cx="90" cy="12" r="1.8" fill="#FF759F"/>
-      <circle cx="150" cy="12" r="1.8" fill="#F7C86A"/>
-      <circle cx="64" cy="12" r="1.1" fill="#C8B4FF" opacity="0.7"/>
-      <circle cx="176" cy="12" r="1.1" fill="#8BB8FF" opacity="0.7"/>
-    </g>
-  </svg>
-
-  <!-- ==================== 左侧边栏 6 组挂件（x=0 width=50 严守 3rem 安全边栏，y=8..810 全露脸） ==================== -->
-
-  <!-- 1. 左上（y=8..96）：猫耳轮廓徽章 + 凹边四角星 -->
-  <svg x="0" y="8" width="50" height="88" viewBox="0 0 64 96" preserveAspectRatio="xMinYMin meet">
-    <g transform="translate(4, 14)" class="breath-1">
-      <path d="M 4,26 L 10,8 L 21,19 Q 28,16 35,19 L 46,8 L 52,26" fill="none" stroke="#B7A1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
-      <path d="M 11,21 L 12,13 L 18,19 Z" fill="#FF759F" opacity="0.6"/>
-      <path d="M 45,21 L 44,13 L 38,19 Z" fill="#F7C86A" opacity="0.6"/>
-      <path d="M 28,26 Q 29.3,31.3 35,32.5 Q 29.3,33.7 28,39 Q 26.7,33.7 21,32.5 Q 26.7,31.3 28,26 Z" fill="url(#sparkleGradD)"/>
-      <circle cx="10" cy="46" r="1.8" fill="#C8B4FF" opacity="0.72"/>
-      <path d="M 44,44 Q 44.8,47.2 48,48 Q 44.8,48.8 44,52 Q 43.2,48.8 40,48 Q 43.2,47.2 44,44 Z" fill="#8BB8FF" opacity="0.78"/>
-    </g>
-  </svg>
-
-  <!-- 2. 左中上（y=138..230）：弯月挂坠 + 悬垂四角星 -->
-  <svg x="0" y="138" width="50" height="92" viewBox="0 0 64 104" preserveAspectRatio="xMinYMid meet">
-    <g class="sway-moon">
-      <line x1="32" y1="6" x2="32" y2="24" stroke="#C8B4FF" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.55"/>
-      <path d="M 34,22 A 16,16 0 1,0 45,48 A 12.5,12.5 0 1,1 34,22 Z" fill="url(#moonGradD)" opacity="0.88"/>
-      <line x1="28" y1="46" x2="28" y2="63" stroke="#F7C86A" stroke-width="0.8" opacity="0.58"/>
-      <path d="M 28,61 Q 29.4,67.6 36,69 Q 29.4,70.4 28,77 Q 26.6,70.4 20,69 Q 26.6,67.6 28,61 Z" fill="#F7C86A" opacity="0.92" class="breath-2"/>
-      <circle cx="12" cy="34" r="1.5" fill="#FF9EC4" opacity="0.72" class="breath-1"/>
-      <circle cx="50" cy="58" r="1.4" fill="#8BB8FF" opacity="0.65"/>
-    </g>
-  </svg>
-
-  <!-- 3. 左中（y=276..374）：蝴蝶结小猫铃铛挂饰 -->
-  <svg x="0" y="276" width="50" height="98" viewBox="0 0 64 112" preserveAspectRatio="xMinYMid meet">
-    <g class="sway-bell">
-      <line x1="32" y1="4" x2="32" y2="28" stroke="#C8B4FF" stroke-width="1" stroke-dasharray="2 3" opacity="0.58"/>
-      <path d="M 32,30 C 24,22 15,24 18,32 C 20,36 27,34 32,32 Z" fill="#FF759F" opacity="0.78"/>
-      <path d="M 32,30 C 40,22 49,24 46,32 C 44,36 37,34 32,32 Z" fill="#B7A1FF" opacity="0.8"/>
-      <circle cx="32" cy="31" r="2.6" fill="#F7C86A" opacity="0.92"/>
-      <circle cx="32" cy="48" r="13.5" fill="url(#bellGradD)" opacity="0.88"/>
-      <path d="M 19.5,50 Q 32,46 44.5,50" fill="none" stroke="#9E6300" stroke-width="1.4" opacity="0.55"/>
-      <circle cx="32" cy="54" r="2.5" fill="#3A2810" opacity="0.72"/>
-      <line x1="32" y1="56.5" x2="32" y2="61" stroke="#3A2810" stroke-width="1.8" stroke-linecap="round" opacity="0.66"/>
-      <path d="M 25,40 Q 28,38 31,39" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.76"/>
-      <path d="M 50,38 Q 50.8,41.2 54,42 Q 50.8,42.8 50,46 Q 49.2,42.8 46,42 Q 49.2,41.2 50,38 Z" fill="#FFE094" opacity="0.88" class="breath-2"/>
-      <circle cx="13" cy="56" r="1.4" fill="#FF9EC4" opacity="0.68"/>
-    </g>
-  </svg>
-
-  <!-- 4. 左中（y=420..516）：收紧版双子异瞳星环（完全落在 x ∈ [6, 58]，告别蹭字！） -->
-  <svg x="0" y="420" width="50" height="96" viewBox="0 0 64 108" preserveAspectRatio="xMinYMid meet">
-    <g class="float-y">
-      <ellipse cx="32" cy="54" rx="20" ry="8.5" transform="rotate(-24 32 54)" fill="none" stroke="#B7A1FF" stroke-width="1.2" opacity="0.64"/>
-      <ellipse cx="32" cy="54" rx="20" ry="8.5" transform="rotate(24 32 54)" fill="none" stroke="#8BB8FF" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.48"/>
-      <path d="M 32,40 Q 34,52 46,54 Q 34,56 32,68 Q 30,56 18,54 Q 30,52 32,40 Z" fill="url(#sparkleGradD)" class="breath-1"/>
-      <circle cx="14" cy="62" r="2.8" fill="#FF759F" opacity="0.94" class="breath-2"/>
-      <circle cx="50" cy="46" r="2.8" fill="#F7C86A" opacity="0.94" class="breath-3"/>
-      <circle cx="42" cy="24" r="1.4" fill="#C8B4FF" opacity="0.65"/>
-      <circle cx="20" cy="84" r="1.4" fill="#8BB8FF" opacity="0.65"/>
-    </g>
-  </svg>
-
-  <!-- 5. 左中下（y=560..658）：3 枚爬行小猫爪脚印串 -->
-  <svg x="0" y="560" width="50" height="98" viewBox="0 0 64 112" preserveAspectRatio="xMinYMid meet">
-    <g transform="translate(16, 78) rotate(-14)" fill="#B7A1FF" class="step-1">
-      <ellipse cx="10" cy="11" rx="5.2" ry="4.2"/>
-      <circle cx="4" cy="4" r="2.1"/>
-      <circle cx="9" cy="1.5" r="2.2"/>
-      <circle cx="14" cy="2" r="2.1"/>
-      <circle cx="17" cy="6" r="1.9"/>
-    </g>
-    <g transform="translate(30, 44) rotate(12)" fill="#FF9EC4" class="step-2">
-      <ellipse cx="10" cy="11" rx="5.2" ry="4.2"/>
-      <circle cx="4" cy="4" r="2.1"/>
-      <circle cx="9" cy="1.5" r="2.2"/>
-      <circle cx="14" cy="2" r="2.1"/>
-      <circle cx="17" cy="6" r="1.9"/>
-    </g>
-    <g transform="translate(18, 12) rotate(-10)" fill="#8BB8FF" class="step-3">
-      <ellipse cx="10" cy="11" rx="5" ry="4"/>
-      <circle cx="4" cy="4" r="2"/>
-      <circle cx="9" cy="1.5" r="2.1"/>
-      <circle cx="14" cy="2" r="2"/>
-      <circle cx="17" cy="6" r="1.8"/>
-    </g>
-  </svg>
-
-  <!-- 6. 左下输入框上方（y=705..810）：主猫爪印 + 星座连线 + 迷你弯月（完整露在底部输入框之上！） -->
-  <svg x="0" y="705" width="50" height="105" viewBox="0 0 64 118" preserveAspectRatio="xMinYMid meet">
-    <g transform="translate(4, 24)" class="breath-3">
-      <polyline points="6,52 22,36 40,44 52,24" fill="none" stroke="#9D82FF" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.52"/>
-      <g fill="#B7A1FF" opacity="0.76">
-        <ellipse cx="24" cy="44" rx="8" ry="6.2"/>
-        <circle cx="14" cy="32" r="3.2"/>
-        <circle cx="21" cy="27" r="3.4"/>
-        <circle cx="29" cy="27" r="3.4"/>
-        <circle cx="36" cy="32" r="3.2"/>
+  <!-- 顶部居中极细星芒饰条 + 异瞳双点（固定像素尺寸，translate(-90,0) 实现水平居中） -->
+  <g transform="translate(-90,0)">
+    <svg x="50%" y="0" width="180" height="24" viewBox="0 0 240 32" preserveAspectRatio="xMidYMin meet">
+      <g opacity="0.48" class="breath-2">
+        <line x1="10" y1="12" x2="98" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
+        <line x1="142" y1="12" x2="230" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
+        <path d="M 120,4 Q 121.6,10.4 128,12 Q 121.6,13.6 120,20 Q 118.4,13.6 112,12 Q 118.4,10.4 120,4 Z" fill="url(#sparkleGradD)"/>
+        <circle cx="90" cy="12" r="1.8" fill="#FF759F"/>
+        <circle cx="150" cy="12" r="1.8" fill="#F7C86A"/>
+        <circle cx="64" cy="12" r="1.1" fill="#C8B4FF" opacity="0.7"/>
+        <circle cx="176" cy="12" r="1.1" fill="#8BB8FF" opacity="0.7"/>
       </g>
-      <circle cx="24" cy="44" r="2.4" fill="#FF759F" opacity="0.64"/>
-      <circle cx="52" cy="24" r="2.1" fill="#F7C86A" opacity="0.9"/>
-      <circle cx="6" cy="52" r="1.8" fill="#FF759F" opacity="0.74"/>
-      <path d="M 44,54 A 6.5,6.5 0 1,0 51,63 A 5,5 0 1,1 44,54 Z" fill="url(#moonGradD)" opacity="0.8"/>
-    </g>
-  </svg>
+    </svg>
+  </g>
 
-  <!-- ==================== 右上极顶角（y=0..96；y>96 全面清空避让人物） ==================== -->
-  <svg x="946" y="0" width="54" height="96" viewBox="0 0 64 100" preserveAspectRatio="xMaxYMin meet">
-    <g>
-      <ellipse cx="40" cy="26" rx="16" ry="5.8" transform="rotate(-18 40 26)" fill="none" stroke="#8BB8FF" stroke-width="0.9" opacity="0.48"/>
-      <path d="M 40,12 Q 42.2,23.8 54,26 Q 42.2,28.2 40,40 Q 37.8,28.2 26,26 Q 37.8,23.8 40,12 Z" fill="url(#sparkleGradD)" class="star-drift"/>
-      <path d="M 18,40 Q 19,45 24,46 Q 19,47 18,52 Q 17,47 12,46 Q 17,45 18,40 Z" fill="#C8B4FF" class="breath-2"/>
-      <circle cx="28" cy="60" r="2.4" fill="#FF759F" opacity="0.88" class="breath-1"/>
-      <circle cx="42" cy="60" r="2.4" fill="#F7C86A" opacity="0.88" class="breath-3"/>
-      <circle cx="19" cy="17" r="1.2" fill="#F7C86A" opacity="0.65"/>
-    </g>
-  </svg>
+  <!-- ==================== 左侧边栏 6 组挂件（x=0 width=36 等比缩放，y = 8 + f*(H - 120) 自适应排布） ==================== -->
+
+  <!-- 1. 槽位 1（左上，f=0）：猫耳轮廓徽章 + 凹边四角星 -->
+  <g class="slot-1">
+    <svg x="0" y="8" width="36" height="54" viewBox="0 0 64 96" preserveAspectRatio="xMinYMin meet">
+      <g transform="translate(4, 14)" class="breath-1">
+        <path d="M 4,26 L 10,8 L 21,19 Q 28,16 35,19 L 46,8 L 52,26" fill="none" stroke="#B7A1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+        <path d="M 11,21 L 12,13 L 18,19 Z" fill="#FF759F" opacity="0.6"/>
+        <path d="M 45,21 L 44,13 L 38,19 Z" fill="#F7C86A" opacity="0.6"/>
+        <path d="M 28,26 Q 29.3,31.3 35,32.5 Q 29.3,33.7 28,39 Q 26.7,33.7 21,32.5 Q 26.7,31.3 28,26 Z" fill="url(#sparkleGradD)"/>
+        <circle cx="10" cy="46" r="1.8" fill="#C8B4FF" opacity="0.72"/>
+        <path d="M 44,44 Q 44.8,47.2 48,48 Q 44.8,48.8 44,52 Q 43.2,48.8 40,48 Q 43.2,47.2 44,44 Z" fill="#8BB8FF" opacity="0.78"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- 2. 槽位 2（左中上，f=0.16）：弯月挂坠 + 悬垂四角星 -->
+  <g class="slot-2" transform="translate(0,-11.2)">
+    <svg x="0" y="16%" width="36" height="58.5" viewBox="0 0 64 104" preserveAspectRatio="xMinYMid meet">
+      <g class="sway-moon">
+        <line x1="32" y1="6" x2="32" y2="24" stroke="#C8B4FF" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.55"/>
+        <path d="M 34,22 A 16,16 0 1,0 45,48 A 12.5,12.5 0 1,1 34,22 Z" fill="url(#moonGradD)" opacity="0.88"/>
+        <line x1="28" y1="46" x2="28" y2="63" stroke="#F7C86A" stroke-width="0.8" opacity="0.58"/>
+        <path d="M 28,61 Q 29.4,67.6 36,69 Q 29.4,70.4 28,77 Q 26.6,70.4 20,69 Q 26.6,67.6 28,61 Z" fill="#F7C86A" opacity="0.92" class="breath-2"/>
+        <circle cx="12" cy="34" r="1.5" fill="#FF9EC4" opacity="0.72" class="breath-1"/>
+        <circle cx="50" cy="58" r="1.4" fill="#8BB8FF" opacity="0.65"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- 3. 槽位 3（左中，f=0.32）：蝴蝶结小猫铃铛挂饰 -->
+  <g class="slot-3" transform="translate(0,-30.4)">
+    <svg x="0" y="32%" width="36" height="63" viewBox="0 0 64 112" preserveAspectRatio="xMinYMid meet">
+      <g class="sway-bell">
+        <line x1="32" y1="4" x2="32" y2="28" stroke="#C8B4FF" stroke-width="1" stroke-dasharray="2 3" opacity="0.58"/>
+        <path d="M 32,30 C 24,22 15,24 18,32 C 20,36 27,34 32,32 Z" fill="#FF759F" opacity="0.78"/>
+        <path d="M 32,30 C 40,22 49,24 46,32 C 44,36 37,34 32,32 Z" fill="#B7A1FF" opacity="0.8"/>
+        <circle cx="32" cy="31" r="2.6" fill="#F7C86A" opacity="0.92"/>
+        <circle cx="32" cy="48" r="13.5" fill="url(#bellGradD)" opacity="0.88"/>
+        <path d="M 19.5,50 Q 32,46 44.5,50" fill="none" stroke="#9E6300" stroke-width="1.4" opacity="0.55"/>
+        <circle cx="32" cy="54" r="2.5" fill="#3A2810" opacity="0.72"/>
+        <line x1="32" y1="56.5" x2="32" y2="61" stroke="#3A2810" stroke-width="1.8" stroke-linecap="round" opacity="0.66"/>
+        <path d="M 25,40 Q 28,38 31,39" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.76"/>
+        <path d="M 50,38 Q 50.8,41.2 54,42 Q 50.8,42.8 50,46 Q 49.2,42.8 46,42 Q 49.2,41.2 50,38 Z" fill="#FFE094" opacity="0.88" class="breath-2"/>
+        <circle cx="13" cy="56" r="1.4" fill="#FF9EC4" opacity="0.68"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- 4. 槽位 4（左中，f=0.48）：收紧版双子异瞳星环（告别蹭字） -->
+  <g class="slot-4" transform="translate(0,-49.6)">
+    <svg x="0" y="48%" width="36" height="60.75" viewBox="0 0 64 108" preserveAspectRatio="xMinYMid meet">
+      <g class="float-y">
+        <ellipse cx="32" cy="54" rx="20" ry="8.5" transform="rotate(-24 32 54)" fill="none" stroke="#B7A1FF" stroke-width="1.2" opacity="0.64"/>
+        <ellipse cx="32" cy="54" rx="20" ry="8.5" transform="rotate(24 32 54)" fill="none" stroke="#8BB8FF" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.48"/>
+        <path d="M 32,40 Q 34,52 46,54 Q 34,56 32,68 Q 30,56 18,54 Q 30,52 32,40 Z" fill="url(#sparkleGradD)" class="breath-1"/>
+        <circle cx="14" cy="62" r="2.8" fill="#FF759F" opacity="0.94" class="breath-2"/>
+        <circle cx="50" cy="46" r="2.8" fill="#F7C86A" opacity="0.94" class="breath-3"/>
+        <circle cx="42" cy="24" r="1.4" fill="#C8B4FF" opacity="0.65"/>
+        <circle cx="20" cy="84" r="1.4" fill="#8BB8FF" opacity="0.65"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- 5. 槽位 5（左中下，f=0.64）：3 枚爬行小猫爪脚印串 -->
+  <g class="slot-5" transform="translate(0,-68.8)">
+    <svg x="0" y="64%" width="36" height="63" viewBox="0 0 64 112" preserveAspectRatio="xMinYMid meet">
+      <g transform="translate(16, 78) rotate(-14)" fill="#B7A1FF" class="step-1">
+        <ellipse cx="10" cy="11" rx="5.2" ry="4.2"/>
+        <circle cx="4" cy="4" r="2.1"/>
+        <circle cx="9" cy="1.5" r="2.2"/>
+        <circle cx="14" cy="2" r="2.1"/>
+        <circle cx="17" cy="6" r="1.9"/>
+      </g>
+      <g transform="translate(30, 44) rotate(12)" fill="#FF9EC4" class="step-2">
+        <ellipse cx="10" cy="11" rx="5.2" ry="4.2"/>
+        <circle cx="4" cy="4" r="2.1"/>
+        <circle cx="9" cy="1.5" r="2.2"/>
+        <circle cx="14" cy="2" r="2.1"/>
+        <circle cx="17" cy="6" r="1.9"/>
+      </g>
+      <g transform="translate(18, 12) rotate(-10)" fill="#8BB8FF" class="step-3">
+        <ellipse cx="10" cy="11" rx="5" ry="4"/>
+        <circle cx="4" cy="4" r="2"/>
+        <circle cx="9" cy="1.5" r="2.1"/>
+        <circle cx="14" cy="2" r="2"/>
+        <circle cx="17" cy="6" r="1.8"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- 6. 槽位 6（左下输入框上方，f=0.80）：主猫爪印 + 星座连线 + 迷你弯月 -->
+  <g class="slot-6" transform="translate(0,-88)">
+    <svg x="0" y="80%" width="36" height="66.375" viewBox="0 0 64 118" preserveAspectRatio="xMinYMid meet">
+      <g transform="translate(4, 24)" class="breath-3">
+        <polyline points="6,52 22,36 40,44 52,24" fill="none" stroke="#9D82FF" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.52"/>
+        <g fill="#B7A1FF" opacity="0.76">
+          <ellipse cx="24" cy="44" rx="8" ry="6.2"/>
+          <circle cx="14" cy="32" r="3.2"/>
+          <circle cx="21" cy="27" r="3.4"/>
+          <circle cx="29" cy="27" r="3.4"/>
+          <circle cx="36" cy="32" r="3.2"/>
+        </g>
+        <circle cx="24" cy="44" r="2.4" fill="#FF759F" opacity="0.64"/>
+        <circle cx="52" cy="24" r="2.1" fill="#F7C86A" opacity="0.9"/>
+        <circle cx="6" cy="52" r="1.8" fill="#FF759F" opacity="0.74"/>
+        <path d="M 44,54 A 6.5,6.5 0 1,0 51,63 A 5,5 0 1,1 44,54 Z" fill="url(#moonGradD)" opacity="0.8"/>
+      </g>
+    </svg>
+  </g>
+
+  <!-- ==================== 右上极顶角（贴右边，避让右下角人物） ==================== -->
+  <g transform="translate(-36,0)">
+    <svg x="100%" y="0" width="36" height="56.25" viewBox="0 0 64 100" preserveAspectRatio="xMaxYMin meet">
+      <g>
+        <ellipse cx="40" cy="26" rx="16" ry="5.8" transform="rotate(-18 40 26)" fill="none" stroke="#8BB8FF" stroke-width="0.9" opacity="0.48"/>
+        <path d="M 40,12 Q 42.2,23.8 54,26 Q 42.2,28.2 40,40 Q 37.8,28.2 26,26 Q 37.8,23.8 40,12 Z" fill="url(#sparkleGradD)" class="star-drift"/>
+        <path d="M 18,40 Q 19,45 24,46 Q 19,47 18,52 Q 17,47 12,46 Q 17,45 18,40 Z" fill="#C8B4FF" class="breath-2"/>
+        <circle cx="28" cy="60" r="2.4" fill="#FF759F" opacity="0.88" class="breath-1"/>
+        <circle cx="42" cy="60" r="2.4" fill="#F7C86A" opacity="0.88" class="breath-3"/>
+        <circle cx="19" cy="17" r="1.2" fill="#F7C86A" opacity="0.65"/>
+      </g>
+    </svg>
+  </g>
 </svg>

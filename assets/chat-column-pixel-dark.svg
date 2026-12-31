@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" shape-rendering="crispEdges">
   <!--
-    Gemini 哈基米像素版 · 深色阅读列装饰层（chatColumn · 3rem 安全边栏严丝合缝版）
+    Gemini 哈基米像素版 · 深色阅读列装饰层（chatColumn · 像素坐标自适应版）
     设计要点：
-    1. 左侧全部 6 组 16-bit 像素精灵严格收窄至 width="50"，绝不蹭顶格标题；
-    2. 纵向排布于 y = 8..800、导轨收敛至 y = 850，全部露在底部悬浮输入框上方；
-    3. 右侧 y > 90 全面清空（仅右上极顶角保留紧凑像素四角星与短角标线），绝不挡像素哈基米。
+    1. 根元素去掉 viewBox/preserveAspectRatio，直接使用真实像素坐标，彻底避免窗口非正方形时像素精灵被拉伸变形；
+    2. 左侧全部 6 组 16-bit 像素精灵固定 width="36"（严守 3rem 安全边栏），纵向按 y = 8 + f*(H - 120) 排布，底部预留 120px 给悬浮输入框；
+    3. 右侧仅保留右上极顶角紧凑像素四角星与短角标线，绝不挡像素哈基米；
+    4. 矮窗口通过 @media (max-height) 分档隐藏挂件与导轨，避免拥挤或压到输入框。
   -->
   <style>
     .px-blink-a { animation: pxBlink 2.8s steps(2, end) infinite; }
@@ -29,144 +30,170 @@
       .px-blink-a, .px-blink-b, .px-step-1, .px-step-2 { animation: none; opacity: 0.72; }
       .px-rail-l1, .px-rail-l2 { animation: none; opacity: 0; }
     }
+    /* 阅读列较矮时，隐藏部分挂件，避免互相挤压或压到输入框 */
+    @media (max-height: 600px) { .slot-2, .slot-4, .slot-5 { display: none; } }
+    @media (max-height: 360px) { .slot-3, .slot-6, .rail { display: none; } }
   </style>
 
-  <!-- 左侧双像素虚线导轨 + 双路阶梯像素星光（止于 y=850 避开底部输入框） -->
-  <line x1="8" y1="16" x2="8" y2="850" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 14" opacity="0.24"/>
-  <line x1="16" y1="50" x2="16" y2="810" stroke="#8BB8FF" stroke-width="1.5" stroke-dasharray="4 18" opacity="0.16"/>
-  <line x1="8" y1="16" x2="8" y2="850" stroke="#C8B4FF" stroke-width="2.6" class="px-rail-l1" opacity="0.78"/>
-  <line x1="16" y1="16" x2="16" y2="850" stroke="#FF759F" stroke-width="1.8" class="px-rail-l2" opacity="0.65"/>
+  <!-- 左侧双像素虚线导轨 + 双路阶梯像素星光（底部预留 120px 避开输入框） -->
+  <g class="rail" transform="translate(0,-120)">
+    <line x1="8" y1="136" x2="8" y2="100%" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 14" opacity="0.24"/>
+    <line x1="8" y1="136" x2="8" y2="100%" stroke="#C8B4FF" stroke-width="2.6" class="px-rail-l1" opacity="0.78"/>
+    <line x1="16" y1="136" x2="16" y2="100%" stroke="#FF759F" stroke-width="1.8" class="px-rail-l2" opacity="0.65"/>
+  </g>
+  <!-- 伴行虚线轨（顶部留 50px，底部预留 160px） -->
+  <g class="rail" transform="translate(0,-160)">
+    <line x1="16" y1="210" x2="16" y2="100%" stroke="#8BB8FF" stroke-width="1.5" stroke-dasharray="4 18" opacity="0.16"/>
+  </g>
 
-  <!-- 右上角仅留一段极短像素角标线（y=16..96 结束） -->
-  <line x1="992" y1="16" x2="992" y2="96" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 12" opacity="0.28"/>
+  <!-- 右上角仅留一段极短像素角标线（y=16..80 结束） -->
+  <g transform="translate(-8,0)">
+    <line x1="100%" y1="16" x2="100%" y2="80" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 12" opacity="0.28"/>
+  </g>
 
-  <!-- 顶部居中：极简 16-bit 像素星标 -->
-  <svg x="420" y="0" width="160" height="30" viewBox="0 0 80 16" preserveAspectRatio="xMidYMin meet">
-    <g class="px-blink-b" opacity="0.6">
-      <rect x="6" y="7" width="6" height="2" fill="#9D82FF"/>
-      <rect x="16" y="7" width="6" height="2" fill="#9D82FF"/>
-      <rect x="26" y="7" width="6" height="2" fill="#C8B4FF"/>
-      <rect x="39" y="3" width="2" height="10" fill="#C8B4FF"/>
-      <rect x="35" y="7" width="10" height="2" fill="#8BB8FF"/>
-      <rect x="39" y="7" width="2" height="2" fill="#FFFFFF"/>
-      <rect x="48" y="7" width="6" height="2" fill="#8BB8FF"/>
-      <rect x="58" y="7" width="6" height="2" fill="#9D82FF"/>
-      <rect x="68" y="7" width="6" height="2" fill="#9D82FF"/>
-    </g>
-  </svg>
+  <!-- 顶部居中：极简 16-bit 像素星标（固定像素尺寸，translate(-60,0) 实现水平居中） -->
+  <g transform="translate(-60,0)">
+    <svg x="50%" y="0" width="120" height="24" viewBox="0 0 80 16" preserveAspectRatio="xMidYMin meet">
+      <g class="px-blink-b" opacity="0.6">
+        <rect x="6" y="7" width="6" height="2" fill="#9D82FF"/>
+        <rect x="16" y="7" width="6" height="2" fill="#9D82FF"/>
+        <rect x="26" y="7" width="6" height="2" fill="#C8B4FF"/>
+        <rect x="39" y="3" width="2" height="10" fill="#C8B4FF"/>
+        <rect x="35" y="7" width="10" height="2" fill="#8BB8FF"/>
+        <rect x="39" y="7" width="2" height="2" fill="#FFFFFF"/>
+        <rect x="48" y="7" width="6" height="2" fill="#8BB8FF"/>
+        <rect x="58" y="7" width="6" height="2" fill="#9D82FF"/>
+        <rect x="68" y="7" width="6" height="2" fill="#9D82FF"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- ==================== 左侧边栏 6 组 16-bit 像素精灵（x=0 width=50，y=8..800） ==================== -->
+  <!-- ==================== 左侧边栏 6 组 16-bit 像素精灵（x=0 width=36 等比缩放，y = 8 + f*(H - 120) 自适应排布） ==================== -->
 
-  <!-- 1. 左上（y=8..90）：像素猫耳徽章 -->
-  <svg x="0" y="8" width="50" height="82" viewBox="0 0 24 24" preserveAspectRatio="xMinYMin meet">
-    <g class="px-blink-a">
-      <rect x="4" y="6" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="4" y="8" width="2" height="4" fill="#9D82FF"/>
-      <rect x="6" y="8" width="2" height="4" fill="#FF759F"/>
-      <rect x="8" y="10" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="10" y="10" width="4" height="2" fill="#9D82FF"/>
-      <rect x="14" y="10" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="16" y="8" width="2" height="4" fill="#F7C86A"/>
-      <rect x="18" y="6" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="18" y="8" width="2" height="4" fill="#9D82FF"/>
-      <rect x="11" y="14" width="2" height="2" fill="#C8B4FF"/>
-    </g>
-  </svg>
+  <!-- 1. 槽位 1（左上，f=0）：像素猫耳徽章 -->
+  <g class="slot-1">
+    <svg x="0" y="8" width="36" height="36" viewBox="0 0 24 24" preserveAspectRatio="xMinYMin meet">
+      <g class="px-blink-a">
+        <rect x="4" y="6" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="4" y="8" width="2" height="4" fill="#9D82FF"/>
+        <rect x="6" y="8" width="2" height="4" fill="#FF759F"/>
+        <rect x="8" y="10" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="10" y="10" width="4" height="2" fill="#9D82FF"/>
+        <rect x="14" y="10" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="16" y="8" width="2" height="4" fill="#F7C86A"/>
+        <rect x="18" y="6" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="18" y="8" width="2" height="4" fill="#9D82FF"/>
+        <rect x="11" y="14" width="2" height="2" fill="#C8B4FF"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- 2. 左中上（y=138..224）：像素小弯月 + 像素星 -->
-  <svg x="0" y="138" width="50" height="86" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
-    <g class="px-blink-b">
-      <rect x="10" y="4" width="6" height="2" fill="#F2ECFF"/>
-      <rect x="8" y="6" width="4" height="2" fill="#C8B4FF"/>
-      <rect x="6" y="8" width="4" height="8" fill="#B7A1FF"/>
-      <rect x="8" y="16" width="4" height="2" fill="#C8B4FF"/>
-      <rect x="10" y="18" width="6" height="2" fill="#F2ECFF"/>
-      <rect x="16" y="16" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="16" y="8" width="2" height="4" fill="#F7C86A"/>
-      <rect x="15" y="9" width="4" height="2" fill="#F7C86A"/>
-    </g>
-  </svg>
+  <!-- 2. 槽位 2（左中上，f=0.16）：像素小弯月 + 像素星 -->
+  <g class="slot-2" transform="translate(0,-11.2)">
+    <svg x="0" y="16%" width="36" height="36" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
+      <g class="px-blink-b">
+        <rect x="10" y="4" width="6" height="2" fill="#F2ECFF"/>
+        <rect x="8" y="6" width="4" height="2" fill="#C8B4FF"/>
+        <rect x="6" y="8" width="4" height="8" fill="#B7A1FF"/>
+        <rect x="8" y="16" width="4" height="2" fill="#C8B4FF"/>
+        <rect x="10" y="18" width="6" height="2" fill="#F2ECFF"/>
+        <rect x="16" y="16" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="16" y="8" width="2" height="4" fill="#F7C86A"/>
+        <rect x="15" y="9" width="4" height="2" fill="#F7C86A"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- 3. 左中（y=274..370）：像素小猫铃铛 + 粉色像素爱心 -->
-  <svg x="0" y="274" width="50" height="96" viewBox="0 0 24 30" preserveAspectRatio="xMinYMid meet">
-    <g class="px-blink-a">
-      <rect x="11" y="1" width="2" height="4" fill="#C8B4FF"/>
-      <rect x="7" y="5" width="4" height="2" fill="#FF759F"/>
-      <rect x="13" y="5" width="4" height="2" fill="#B7A1FF"/>
-      <rect x="11" y="5" width="2" height="2" fill="#F7C86A"/>
-      <rect x="9" y="8" width="6" height="2" fill="#FFE094"/>
-      <rect x="7" y="10" width="10" height="4" fill="#F7C86A"/>
-      <rect x="9" y="10" width="2" height="2" fill="#FFFFFF"/>
-      <rect x="7" y="14" width="10" height="2" fill="#D99B26"/>
-      <rect x="11" y="14" width="2" height="2" fill="#3A2810"/>
-      <rect x="11" y="16" width="2" height="2" fill="#F7C86A"/>
-      <rect x="8" y="21" width="2" height="2" fill="#FF759F"/>
-      <rect x="12" y="21" width="2" height="2" fill="#FF759F"/>
-      <rect x="8" y="23" width="6" height="2" fill="#FF759F"/>
-      <rect x="10" y="25" width="2" height="2" fill="#FF9EC4"/>
-    </g>
-  </svg>
+  <!-- 3. 槽位 3（左中，f=0.32）：像素小猫铃铛 + 粉色像素爱心 -->
+  <g class="slot-3" transform="translate(0,-30.4)">
+    <svg x="0" y="32%" width="36" height="45" viewBox="0 0 24 30" preserveAspectRatio="xMinYMid meet">
+      <g class="px-blink-a">
+        <rect x="11" y="1" width="2" height="4" fill="#C8B4FF"/>
+        <rect x="7" y="5" width="4" height="2" fill="#FF759F"/>
+        <rect x="13" y="5" width="4" height="2" fill="#B7A1FF"/>
+        <rect x="11" y="5" width="2" height="2" fill="#F7C86A"/>
+        <rect x="9" y="8" width="6" height="2" fill="#FFE094"/>
+        <rect x="7" y="10" width="10" height="4" fill="#F7C86A"/>
+        <rect x="9" y="10" width="2" height="2" fill="#FFFFFF"/>
+        <rect x="7" y="14" width="10" height="2" fill="#D99B26"/>
+        <rect x="11" y="14" width="2" height="2" fill="#3A2810"/>
+        <rect x="11" y="16" width="2" height="2" fill="#F7C86A"/>
+        <rect x="8" y="21" width="2" height="2" fill="#FF759F"/>
+        <rect x="12" y="21" width="2" height="2" fill="#FF759F"/>
+        <rect x="8" y="23" width="6" height="2" fill="#FF759F"/>
+        <rect x="10" y="25" width="2" height="2" fill="#FF9EC4"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- 4. 左中（y=418..506）：像素小鱼干彩蛋 + 粉色像素爱心 -->
-  <svg x="0" y="418" width="50" height="88" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
-    <g class="px-blink-b">
-      <rect x="18" y="10" width="2" height="2" fill="#8BB8FF"/>
-      <rect x="18" y="14" width="2" height="2" fill="#8BB8FF"/>
-      <rect x="16" y="12" width="2" height="2" fill="#C8B4FF"/>
-      <rect x="8" y="10" width="8" height="6" fill="#8BB8FF"/>
-      <rect x="10" y="12" width="2" height="2" fill="#F2ECFF"/>
-      <rect x="13" y="12" width="2" height="2" fill="#F2ECFF"/>
-      <rect x="6" y="11" width="2" height="4" fill="#C8B4FF"/>
-      <rect x="7" y="12" width="1" height="1" fill="#12111E"/>
-      <rect x="11" y="4" width="2" height="2" fill="#FF759F"/>
-      <rect x="15" y="4" width="2" height="2" fill="#FF759F"/>
-      <rect x="11" y="6" width="6" height="2" fill="#FF759F"/>
-      <rect x="13" y="8" width="2" height="1" fill="#FF9EC4"/>
-    </g>
-  </svg>
+  <!-- 4. 槽位 4（左中，f=0.48）：像素小鱼干彩蛋 + 粉色像素爱心 -->
+  <g class="slot-4" transform="translate(0,-49.6)">
+    <svg x="0" y="48%" width="36" height="36" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
+      <g class="px-blink-b">
+        <rect x="18" y="10" width="2" height="2" fill="#8BB8FF"/>
+        <rect x="18" y="14" width="2" height="2" fill="#8BB8FF"/>
+        <rect x="16" y="12" width="2" height="2" fill="#C8B4FF"/>
+        <rect x="8" y="10" width="8" height="6" fill="#8BB8FF"/>
+        <rect x="10" y="12" width="2" height="2" fill="#F2ECFF"/>
+        <rect x="13" y="12" width="2" height="2" fill="#F2ECFF"/>
+        <rect x="6" y="11" width="2" height="4" fill="#C8B4FF"/>
+        <rect x="7" y="12" width="1" height="1" fill="#12111E"/>
+        <rect x="11" y="4" width="2" height="2" fill="#FF759F"/>
+        <rect x="15" y="4" width="2" height="2" fill="#FF759F"/>
+        <rect x="11" y="6" width="6" height="2" fill="#FF759F"/>
+        <rect x="13" y="8" width="2" height="1" fill="#FF9EC4"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- 5. 左中下（y=556..652）：2 枚交错闪烁像素迷你猫爪脚印 -->
-  <svg x="0" y="556" width="50" height="96" viewBox="0 0 24 32" preserveAspectRatio="xMinYMid meet">
-    <g class="px-step-1">
-      <rect x="5" y="22" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="8" y="20" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="11" y="22" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="6" y="24" width="6" height="4" fill="#9D82FF"/>
-    </g>
-    <g class="px-step-2">
-      <rect x="12" y="8" width="2" height="2" fill="#FF9EC4"/>
-      <rect x="15" y="6" width="2" height="2" fill="#FF9EC4"/>
-      <rect x="18" y="8" width="2" height="2" fill="#FF9EC4"/>
-      <rect x="13" y="10" width="6" height="4" fill="#FF759F"/>
-    </g>
-  </svg>
+  <!-- 5. 槽位 5（左中下，f=0.64）：2 枚交错闪烁像素迷你猫爪脚印 -->
+  <g class="slot-5" transform="translate(0,-68.8)">
+    <svg x="0" y="64%" width="36" height="48" viewBox="0 0 24 32" preserveAspectRatio="xMinYMid meet">
+      <g class="px-step-1">
+        <rect x="5" y="22" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="8" y="20" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="11" y="22" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="6" y="24" width="6" height="4" fill="#9D82FF"/>
+      </g>
+      <g class="px-step-2">
+        <rect x="12" y="8" width="2" height="2" fill="#FF9EC4"/>
+        <rect x="15" y="6" width="2" height="2" fill="#FF9EC4"/>
+        <rect x="18" y="8" width="2" height="2" fill="#FF9EC4"/>
+        <rect x="13" y="10" width="6" height="4" fill="#FF759F"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- 6. 左下输入框上方（y=704..800）：16-bit 像素主猫爪 + 星尘 -->
-  <svg x="0" y="704" width="50" height="96" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
-    <g class="px-blink-a">
-      <rect x="5" y="10" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="8" y="8" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="11" y="8" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="14" y="10" width="2" height="2" fill="#B7A1FF"/>
-      <rect x="7" y="12" width="7" height="5" fill="#9D82FF"/>
-      <rect x="9" y="13" width="3" height="2" fill="#FF759F" opacity="0.8"/>
-      <rect x="17" y="4" width="2" height="2" fill="#F7C86A"/>
-      <rect x="18" y="16" width="2" height="2" fill="#8BB8FF"/>
-    </g>
-  </svg>
+  <!-- 6. 槽位 6（左下输入框上方，f=0.80）：16-bit 像素主猫爪 + 星尘 -->
+  <g class="slot-6" transform="translate(0,-88)">
+    <svg x="0" y="80%" width="36" height="36" viewBox="0 0 24 24" preserveAspectRatio="xMinYMid meet">
+      <g class="px-blink-a">
+        <rect x="5" y="10" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="8" y="8" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="11" y="8" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="14" y="10" width="2" height="2" fill="#B7A1FF"/>
+        <rect x="7" y="12" width="7" height="5" fill="#9D82FF"/>
+        <rect x="9" y="13" width="3" height="2" fill="#FF759F" opacity="0.8"/>
+        <rect x="17" y="4" width="2" height="2" fill="#F7C86A"/>
+        <rect x="18" y="16" width="2" height="2" fill="#8BB8FF"/>
+      </g>
+    </svg>
+  </g>
 
-  <!-- ==================== 右上极顶角（y=0..90；y>90 全面清空） ==================== -->
-  <svg x="946" y="0" width="54" height="90" viewBox="0 0 24 24" preserveAspectRatio="xMaxYMin meet">
-    <g class="px-blink-b">
-      <rect x="13" y="3" width="2" height="10" fill="#C8B4FF"/>
-      <rect x="9" y="7" width="10" height="2" fill="#8BB8FF"/>
-      <rect x="11" y="5" width="2" height="2" fill="#9D82FF"/>
-      <rect x="15" y="5" width="2" height="2" fill="#9D82FF"/>
-      <rect x="11" y="9" width="2" height="2" fill="#9D82FF"/>
-      <rect x="15" y="9" width="2" height="2" fill="#9D82FF"/>
-      <rect x="13" y="7" width="2" height="2" fill="#FFFFFF"/>
-      <rect x="10" y="15" width="2" height="2" fill="#FF759F"/>
-      <rect x="16" y="15" width="2" height="2" fill="#F7C86A"/>
-    </g>
-  </svg>
+  <!-- ==================== 右上极顶角（贴右边，避让右下角像素哈基米） ==================== -->
+  <g transform="translate(-36,0)">
+    <svg x="100%" y="0" width="36" height="36" viewBox="0 0 24 24" preserveAspectRatio="xMaxYMin meet">
+      <g class="px-blink-b">
+        <rect x="13" y="3" width="2" height="10" fill="#C8B4FF"/>
+        <rect x="9" y="7" width="10" height="2" fill="#8BB8FF"/>
+        <rect x="11" y="5" width="2" height="2" fill="#9D82FF"/>
+        <rect x="15" y="5" width="2" height="2" fill="#9D82FF"/>
+        <rect x="11" y="9" width="2" height="2" fill="#9D82FF"/>
+        <rect x="15" y="9" width="2" height="2" fill="#9D82FF"/>
+        <rect x="13" y="7" width="2" height="2" fill="#FFFFFF"/>
+        <rect x="10" y="15" width="2" height="2" fill="#FF759F"/>
+        <rect x="16" y="15" width="2" height="2" fill="#F7C86A"/>
+      </g>
+    </svg>
+  </g>
 </svg>
