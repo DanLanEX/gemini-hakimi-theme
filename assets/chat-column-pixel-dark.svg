@@ -4,16 +4,46 @@
     设计要点：
     1. 根元素去掉 viewBox/preserveAspectRatio，直接使用真实像素坐标，彻底避免窗口非正方形时像素精灵被拉伸变形；
     2. 左侧全部 6 组 16-bit 像素精灵固定 width="36"（严守 3rem 安全边栏），纵向按 y = 8 + f*(H - 120) 排布，底部预留 120px 给悬浮输入框；
-    3. 右侧仅保留右上极顶角紧凑像素四角星与短角标线，绝不挡像素哈基米；
-    4. 矮窗口通过 @media (max-height) 分档隐藏挂件与导轨，避免拥挤或压到输入框。
+    3. 左、右、顶统一采用 2px 直角整数像素块装订线（左侧硬边矩形镂空避让 6 组精灵，右上与顶部末端单格干脆收尾）；
+    4. 左侧双路 3 段式像素流星（x=10 / x=26）在精灵背后以 steps(36, end) 定格跳帧，离屏换波切换 5 档慢速，零重复蚂蚁串；
+    5. 右上短装订线置于右上像素十字星正下方，不遮挡右下角像素哈基米；矮窗口通过 @media 分档避让。
   -->
+  <defs>
+    <!-- 左侧精灵避让硬边遮罩：仅作用于 x=18 像素装订线，按 6 组像素精灵真实高度纯黑矩形断开，并随 @media (max-height: 600px) 同步显隐 -->
+    <mask id="leftPixelSlotClearMaskD" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="48" height="100%">
+      <rect x="0" y="0" width="48" height="100%" fill="#FFFFFF"/>
+      <g class="slot-1">
+        <rect x="0" y="0" width="48" height="40" fill="#000000"/>
+      </g>
+      <g class="slot-2" transform="translate(0,-12)">
+        <rect x="0" y="16%" width="48" height="38" fill="#000000"/>
+      </g>
+      <g class="slot-3" transform="translate(0,-36)">
+        <rect x="0" y="32%" width="48" height="53" fill="#000000"/>
+      </g>
+      <g class="slot-4" transform="translate(0,-51)">
+        <rect x="0" y="48%" width="48" height="33" fill="#000000"/>
+      </g>
+      <g class="slot-5" transform="translate(0,-67)">
+        <rect x="0" y="64%" width="48" height="47" fill="#000000"/>
+      </g>
+      <g class="slot-6" transform="translate(0,-89)">
+        <rect x="0" y="80%" width="48" height="35" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
   <style>
     .px-blink-a { animation: pxBlink 2.8s steps(2, end) infinite; }
     .px-blink-b { animation: pxBlink 3.6s steps(2, end) infinite 0.9s; }
     .px-step-1  { animation: pxStep 3.6s steps(2, end) infinite 0s; }
     .px-step-2  { animation: pxStep 3.6s steps(2, end) infinite 1.2s; }
-    .px-rail-l1 { stroke-dasharray: 26 194; animation: pxGlide 7.5s steps(22, end) infinite; }
-    .px-rail-l2 { stroke-dasharray: 16 204; animation: pxGlide 10.5s steps(22, end) infinite -4.8s; }
+    /* 左侧双路 16-bit 三段像素流星（steps(36, end) 画面内恒定帧率跳帧，离屏换波切换 5 档慢速；97s × 67s 互质同屏） */
+    .px-m1-tail { stroke-dasharray: 6 4 6 944; animation: pxGlide1Tail 97s steps(36, end) infinite -7s; }
+    .px-m1-body { stroke-dasharray: 14 946;    animation: pxGlide1Body 97s steps(36, end) infinite -7s; }
+    .px-m1-head { stroke-dasharray: 6 954;     animation: pxGlide1Head 97s steps(36, end) infinite -7s; }
+    .px-m2-tail { stroke-dasharray: 4 4 8 944; animation: pxGlide2Tail 67s steps(36, end) infinite -25s; }
+    .px-m2-body { stroke-dasharray: 8 952;     animation: pxGlide2Body 67s steps(36, end) infinite -25s; }
+    .px-m2-head { stroke-dasharray: 5 955;     animation: pxGlide2Head 67s steps(36, end) infinite -25s; }
     @keyframes pxBlink {
       0%, 100% { opacity: 0.45; }
       50% { opacity: 0.98; }
@@ -22,48 +52,122 @@
       0%, 100% { opacity: 0.28; }
       35%, 55% { opacity: 0.98; }
     }
-    @keyframes pxGlide {
-      from { stroke-dashoffset: 220; }
-      to { stroke-dashoffset: 0; }
+    /* 紫粉像素流星 5 波不同慢速（14.6s / 24.3s / 17.5s / 25.2s / 15.5s；换速点均在 860 以外离屏区） */
+    @keyframes pxGlide1Tail {
+      0%   { stroke-dashoffset: 4888; }
+      15%  { stroke-dashoffset: 3928; }
+      40%  { stroke-dashoffset: 2968; }
+      58%  { stroke-dashoffset: 2008; }
+      84%  { stroke-dashoffset: 1048; }
+      100% { stroke-dashoffset: 88; }
+    }
+    @keyframes pxGlide1Body {
+      0%   { stroke-dashoffset: 4872; }
+      15%  { stroke-dashoffset: 3912; }
+      40%  { stroke-dashoffset: 2952; }
+      58%  { stroke-dashoffset: 1992; }
+      84%  { stroke-dashoffset: 1032; }
+      100% { stroke-dashoffset: 72; }
+    }
+    @keyframes pxGlide1Head {
+      0%   { stroke-dashoffset: 4858; }
+      15%  { stroke-dashoffset: 3898; }
+      40%  { stroke-dashoffset: 2938; }
+      58%  { stroke-dashoffset: 1978; }
+      84%  { stroke-dashoffset: 1018; }
+      100% { stroke-dashoffset: 58; }
+    }
+    /* 蓝金像素流星 5 波不同慢速（16.1s / 9.4s / 17.4s / 11.4s / 12.7s；换速点均在离屏区） */
+    @keyframes pxGlide2Tail {
+      0%   { stroke-dashoffset: 4888; }
+      24%  { stroke-dashoffset: 3928; }
+      38%  { stroke-dashoffset: 2968; }
+      64%  { stroke-dashoffset: 2008; }
+      81%  { stroke-dashoffset: 1048; }
+      100% { stroke-dashoffset: 88; }
+    }
+    @keyframes pxGlide2Body {
+      0%   { stroke-dashoffset: 4872; }
+      24%  { stroke-dashoffset: 3912; }
+      38%  { stroke-dashoffset: 2952; }
+      64%  { stroke-dashoffset: 1992; }
+      81%  { stroke-dashoffset: 1032; }
+      100% { stroke-dashoffset: 72; }
+    }
+    @keyframes pxGlide2Head {
+      0%   { stroke-dashoffset: 4864; }
+      24%  { stroke-dashoffset: 3904; }
+      38%  { stroke-dashoffset: 2944; }
+      64%  { stroke-dashoffset: 1984; }
+      81%  { stroke-dashoffset: 1024; }
+      100% { stroke-dashoffset: 64; }
     }
     @media (prefers-reduced-motion: reduce) {
       .px-blink-a, .px-blink-b, .px-step-1, .px-step-2 { animation: none; opacity: 0.72; }
-      .px-rail-l1, .px-rail-l2 { animation: none; opacity: 0; }
+      .px-m1-tail, .px-m1-body, .px-m1-head,
+      .px-m2-tail, .px-m2-body, .px-m2-head { animation: none; opacity: 0; }
     }
     /* 阅读列较矮时，隐藏部分挂件，避免互相挤压或压到输入框 */
     @media (max-height: 600px) { .slot-2, .slot-4, .slot-5 { display: none; } }
     @media (max-height: 360px) { .slot-3, .slot-6, .rail { display: none; } }
+    /* 超窄分屏下隐藏顶部两侧外扩像素装订线，避免碰到左右顶角精灵 */
+    @media (max-width: 460px) { .top-stitch { display: none; } }
+    /* 阅读列偏矮时隐藏右上短装订线，避免靠近右下角像素哈基米 */
+    @media (max-height: 460px) { .right-stitch { display: none; } }
   </style>
 
-  <!-- 左侧双像素虚线导轨 + 双路阶梯像素星光（底部预留 120px 避开输入框） -->
+  <!-- 左侧单根 2px 直角整数像素块装订线（回归原版 2x6 像素砖块规格；通过 leftPixelSlotClearMaskD 在 6 组像素精灵处硬边镂空断开） -->
+  <g class="rail" mask="url(#leftPixelSlotClearMaskD)">
+    <g transform="translate(0,-120)">
+      <line x1="18" y1="160" x2="18" y2="100%" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 12" opacity="0.26"/>
+    </g>
+  </g>
+  <!-- 左侧双路 3 段式 16-bit 像素流星（置于精灵之前无遮罩穿过，分列 x=10 / x=26；pathLength="860" 彻底告别重复蚂蚁串） -->
   <g class="rail" transform="translate(0,-120)">
-    <line x1="8" y1="136" x2="8" y2="100%" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 14" opacity="0.24"/>
-    <line x1="8" y1="136" x2="8" y2="100%" stroke="#C8B4FF" stroke-width="2.6" class="px-rail-l1" opacity="0.78"/>
-    <line x1="16" y1="136" x2="16" y2="100%" stroke="#FF759F" stroke-width="1.8" class="px-rail-l2" opacity="0.65"/>
-  </g>
-  <!-- 伴行虚线轨（顶部留 50px，底部预留 160px） -->
-  <g class="rail" transform="translate(0,-160)">
-    <line x1="16" y1="210" x2="16" y2="100%" stroke="#8BB8FF" stroke-width="1.5" stroke-dasharray="4 18" opacity="0.16"/>
-  </g>
-
-  <!-- 右上角仅留一段极短像素角标线（y=16..80 结束） -->
-  <g transform="translate(-8,0)">
-    <line x1="100%" y1="16" x2="100%" y2="80" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 12" opacity="0.28"/>
+    <line x1="10" y1="120" x2="10" y2="100%" stroke="#9D82FF" stroke-width="2" pathLength="860" class="px-m1-tail" opacity="0.38"/>
+    <line x1="10" y1="120" x2="10" y2="100%" stroke="#C8B4FF" stroke-width="2" pathLength="860" class="px-m1-body" opacity="0.78"/>
+    <line x1="10" y1="120" x2="10" y2="100%" stroke="#FF9EC4" stroke-width="3" pathLength="860" class="px-m1-head" opacity="0.94"/>
+    <line x1="26" y1="120" x2="26" y2="100%" stroke="#8BB8FF" stroke-width="2" pathLength="860" class="px-m2-tail" opacity="0.36"/>
+    <line x1="26" y1="120" x2="26" y2="100%" stroke="#F7C86A" stroke-width="2" pathLength="860" class="px-m2-body" opacity="0.78"/>
+    <line x1="26" y1="120" x2="26" y2="100%" stroke="#FFF4C8" stroke-width="3" pathLength="860" class="px-m2-head" opacity="0.94"/>
   </g>
 
-  <!-- 顶部居中：极简 16-bit 像素星标（固定像素尺寸，translate(-60,0) 实现水平居中） -->
-  <g transform="translate(-60,0)">
-    <svg x="50%" y="0" width="120" height="24" viewBox="0 0 80 16" preserveAspectRatio="xMidYMin meet">
+  <!-- 右上极短像素块装订线（置于右上像素十字星正下方 x=W-16、y=36..114，原版 2x6 整数像素块 + 末格轻收尾，不与星标重叠） -->
+  <g class="rail right-stitch" transform="translate(-16,0)">
+    <line x1="100%" y1="36" x2="100%" y2="102" stroke="#9D82FF" stroke-width="2" stroke-dasharray="6 12" opacity="0.26"/>
+    <line x1="100%" y1="108" x2="100%" y2="114" stroke="#9D82FF" stroke-width="2" opacity="0.16"/>
+  </g>
+
+  <!-- 顶部居中：16-bit 像素十字星 + 左粉右金异瞳像素点 + 两侧静止像素块装订线（width=360 保持 1.5x 原生像素格比例，与中心留白零重叠） -->
+  <g transform="translate(-180,0)">
+    <svg x="50%" y="0" width="360" height="24" viewBox="0 0 240 16" preserveAspectRatio="xMidYMin meet">
+      <!-- 左侧外扩像素块装订线（6 颗 4×2 原生网格像素砖块，与中心十字星横臂 y=7..9 同高对齐） -->
+      <g class="top-stitch" fill="#9D82FF">
+        <rect x="12" y="7" width="4" height="2" opacity="0.16"/>
+        <rect x="24" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="36" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="48" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="60" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="72" y="7" width="4" height="2" opacity="0.26"/>
+      </g>
+      <!-- 右侧外扩像素块装订线（镜像对称） -->
+      <g class="top-stitch" fill="#9D82FF">
+        <rect x="164" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="176" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="188" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="200" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="212" y="7" width="4" height="2" opacity="0.26"/>
+        <rect x="224" y="7" width="4" height="2" opacity="0.16"/>
+      </g>
+      <!-- 中心像素十字星 + 左粉右金异瞳像素点 + 外侧伴星微点 -->
       <g class="px-blink-b" opacity="0.6">
-        <rect x="6" y="7" width="6" height="2" fill="#9D82FF"/>
-        <rect x="16" y="7" width="6" height="2" fill="#9D82FF"/>
-        <rect x="26" y="7" width="6" height="2" fill="#C8B4FF"/>
-        <rect x="39" y="3" width="2" height="10" fill="#C8B4FF"/>
-        <rect x="35" y="7" width="10" height="2" fill="#8BB8FF"/>
-        <rect x="39" y="7" width="2" height="2" fill="#FFFFFF"/>
-        <rect x="48" y="7" width="6" height="2" fill="#8BB8FF"/>
-        <rect x="58" y="7" width="6" height="2" fill="#9D82FF"/>
-        <rect x="68" y="7" width="6" height="2" fill="#9D82FF"/>
+        <rect x="95" y="7" width="2" height="2" fill="#C8B4FF" opacity="0.72"/>
+        <rect x="105" y="7" width="2" height="2" fill="#FF759F"/>
+        <rect x="119" y="3" width="2" height="10" fill="#C8B4FF"/>
+        <rect x="115" y="7" width="10" height="2" fill="#8BB8FF"/>
+        <rect x="119" y="7" width="2" height="2" fill="#FFFFFF"/>
+        <rect x="133" y="7" width="2" height="2" fill="#F7C86A"/>
+        <rect x="143" y="7" width="2" height="2" fill="#8BB8FF" opacity="0.72"/>
       </g>
     </svg>
   </g>

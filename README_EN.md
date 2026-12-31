@@ -133,7 +133,7 @@ Copy-Item -Recurse -Force themes, assets $target
 
 | Preset Label | Style | `home` Wallpaper | `chat` Wallpaper | `chatColumn` Overlay |
 | :--- | :--- | :--- | :--- | :--- |
-| **`Gemini Hakimi`** | HD Static | `16:9` static WebP | `4:3` static WebP | Animated meteor-rail SVG |
+| **`Gemini Hakimi`** | HD Static | `16:9` static WebP | `4:3` static WebP | Static starlight-stitch SVG |
 | **`Gemini Hakimi Live`** | HD Animated | `1080p` seamless looping WebP | `4:3` seamless looping WebP | Animated meteor-rail SVG |
 | **`Gemini Hakimi Pixel`** | Pixel Animated | 16-bit lossless blinking/tail-wagging (`pixelated`) | 16-bit lossless blinking/tail-wagging (`pixelated`) | Crisp pixel-art SVG (`crispEdges`) |
 
@@ -156,10 +156,11 @@ gemini-hakimi-theme/
 │   ├── gemini-hakimi-{dark,light}.json     # HD static
 │   ├── gemini-hakimi-live-{dark,light}.json  # HD animated
 │   └── gemini-hakimi-pixel-{dark,light}.json # 16-bit pixel animated
-├── assets/                                 # 17 runtime assets
+├── assets/                                 # 19 runtime assets
 │   ├── logo.svg                            # Hand-authored vector emblem
 │   ├── home-{dark,light}.webp              # 16:9 static Home wallpapers
 │   ├── chat-{dark,light}.webp              # 4:3 static Chat wallpapers
+│   ├── chat-column-static-{dark,light}.svg # Static starlight-stitch overlays
 │   ├── home-{dark,light}-omni.webp         # 16:9 seamless looping Home wallpapers
 │   ├── chat-{dark,light}-omni.webp         # 4:3 seamless looping Chat wallpapers
 │   ├── chat-column-{dark,light}.svg        # Animated meteor-rail overlays

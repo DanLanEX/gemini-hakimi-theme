@@ -50,7 +50,7 @@
     "className": "#945B00",
     "regex": "#BA2D6E"
   },
-  // 三层壁纸配置（高清静态版）：Home 与 Chat 均使用锐利静态原画 WebP，搭配流星流光 SVG
+  // 三层壁纸配置（高清静态版）：Home 与 Chat 使用锐利静态原画 WebP，搭配零动画纯静态星芒装订线 SVG
   "wallpapers": {
     "home": {
       "src": "assets/home-light.webp",
@@ -63,7 +63,7 @@
       "opacity": 0.26
     },
     "chatColumn": {
-      "src": "assets/chat-column-light.svg",
+      "src": "assets/chat-column-static-light.svg",
       "rendering": "auto",
       "opacity": 0.58
     }

@@ -133,7 +133,7 @@ Copy-Item -Recurse -Force themes, assets $target
 
 | 预设名称 | 风格定位 | `home` 首页 | `chat` 对话区 | `chatColumn` 阅读列 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`Gemini Hakimi`** | 高清静态 | `16:9` 静态 WebP | `4:3` 静态 WebP | 流星流光 SVG |
+| **`Gemini Hakimi`** | 高清静态 | `16:9` 静态 WebP | `4:3` 静态 WebP | 纯静态星芒装订线 SVG |
 | **`Gemini Hakimi Live`** | 高清动态 | `1080p` 无缝循环 WebP | `4:3` 无缝循环 WebP | 流星流光 SVG |
 | **`Gemini Hakimi Pixel`** | 像素动态 | 16-bit 无损眨眼摇尾（`pixelated`） | 16-bit 无损眨眼摇尾（`pixelated`） | 像素风 `crispEdges` SVG |
 
@@ -156,10 +156,11 @@ gemini-hakimi-theme/
 │   ├── gemini-hakimi-{dark,light}.json     # 高清静态
 │   ├── gemini-hakimi-live-{dark,light}.json  # 高清动态
 │   └── gemini-hakimi-pixel-{dark,light}.json # 像素动态
-├── assets/                                 # 17 个运行时资源
+├── assets/                                 # 19 个运行时资源
 │   ├── logo.svg                            # 原创猫耳四角星矢量徽章
 │   ├── home-{dark,light}.webp              # 16:9 高清静态首页
 │   ├── chat-{dark,light}.webp              # 4:3 高清静态伴读
+│   ├── chat-column-static-{dark,light}.svg # 纯静态星芒装订线阅读列装饰
 │   ├── home-{dark,light}-omni.webp         # 16:9 无缝动态首页
 │   ├── chat-{dark,light}-omni.webp         # 4:3 无缝动态伴读
 │   ├── chat-column-{dark,light}.svg        # 流星流光阅读列装饰

@@ -4,39 +4,34 @@
     设计要点：
     1. 根元素去掉 viewBox/preserveAspectRatio，直接使用真实像素坐标，彻底避免窗口非正方形时挂件被拉伸压扁；
     2. 左侧全部 6 组挂件固定 width="36"（严格收在 3rem 安全边栏内），纵向按 y = 8 + f*(H - 120) 排布，底部预留 120px 给悬浮输入框；
-    3. 右侧仅保留右上极顶角四芒星与短渐隐角轨，不遮挡右下角托腮哈基米；
+    3. 左、右、顶统一采用细虚线装订线且完全镂空避让挂件图案零重叠；左侧双路流星对称分列 x=10 / x=26 于挂件下层错峰交替滑落，右侧短装订线置于右上四芒星正下方，不遮挡右下角托腮哈基米；
     4. 矮窗口通过 @media (max-height) 分档隐藏挂件与导轨，避免拥挤或压到输入框；
     5. 所有 CSS 动画均内置 @media (prefers-reduced-motion: reduce) 静态降级。
   -->
   <defs>
     <!-- 渐变修正：水平线或竖线的包围盒有一边为零，描边渐变使用线段的局部坐标 -->
-    <!-- 左侧主星轨与流星在组内从 y=120 延伸至 100%，随组上移 120px -->
-    <linearGradient id="edgeFadeLeftD" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
+    <!-- 右上极短渐隐装订线（置于右上四芒星正下方 y=46..166，不与图案重叠，零线条触及右下人物） -->
+    <linearGradient id="edgeFadeCornerD" gradientUnits="userSpaceOnUse" x1="100%" y1="46" x2="100%" y2="166">
       <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#9D82FF" stop-opacity="0.34"/>
-      <stop offset="50%" stop-color="#8BB8FF" stop-opacity="0.18"/>
-      <stop offset="88%" stop-color="#9D82FF" stop-opacity="0.32"/>
+      <stop offset="16%" stop-color="#9D82FF" stop-opacity="0.32"/>
+      <stop offset="76%" stop-color="#9D82FF" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#9D82FF" stop-opacity="0"/>
     </linearGradient>
-    <!-- 右上极短渐隐角轨（y=0..100 结束，零线条触及人物） -->
-    <linearGradient id="edgeFadeCornerD" gradientUnits="userSpaceOnUse" x1="100%" y1="0" x2="100%" y2="100">
+    <!-- 顶部居中星芒两侧装订线渐隐（x=12..162 位于中心图案外侧，右段平移 306.6 个单位镜像复用） -->
+    <linearGradient id="topFadeD" gradientUnits="userSpaceOnUse" x1="12" y1="12" x2="162" y2="12">
       <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#9D82FF" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#9D82FF" stop-opacity="0"/>
-    </linearGradient>
-    <!-- 顶部居中星芒横线渐隐，右段平移 132 个单位以复用完整渐变 -->
-    <linearGradient id="topFadeD" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="98" y2="12">
-      <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#C8B4FF" stop-opacity="0.72"/>
+      <stop offset="16%" stop-color="#9D82FF" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#B8A2FF" stop-opacity="0.34"/>
+      <stop offset="84%" stop-color="#8BB8FF" stop-opacity="0.30"/>
       <stop offset="100%" stop-color="#8BB8FF" stop-opacity="0"/>
     </linearGradient>
-    <!-- 左侧两路交错流星渐变（紫粉 + 蓝金） -->
+    <!-- 左侧两路交错流星渐变（紫粉 x=10、蓝金 x=26，对称分列 x=18 装订线两侧；组内从 y=120 延伸至 100%，随组上移 120px） -->
     <linearGradient id="meteorPinkD" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
       <stop offset="0%" stop-color="#FF759F" stop-opacity="0.15"/>
       <stop offset="50%" stop-color="#C8B4FF" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#FF759F" stop-opacity="0.75"/>
     </linearGradient>
-    <linearGradient id="meteorGoldD" gradientUnits="userSpaceOnUse" x1="18" y1="120" x2="18" y2="100%">
+    <linearGradient id="meteorGoldD" gradientUnits="userSpaceOnUse" x1="26" y1="120" x2="26" y2="100%">
       <stop offset="0%" stop-color="#8BB8FF" stop-opacity="0.15"/>
       <stop offset="50%" stop-color="#8BB8FF" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#F7C86A" stop-opacity="0.82"/>
@@ -53,6 +48,34 @@
       <stop offset="0%" stop-color="#F2ECFF"/>
       <stop offset="100%" stop-color="#B7A1FF"/>
     </linearGradient>
+    <!-- 左侧挂件避让遮罩：仅作用于 x=18 装订线，在 6 组挂件处柔边镂空断开，且随 @media (max-height: 600px) 同步显隐 -->
+    <linearGradient id="slotCutoutGradD" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="14%" stop-color="#000000"/>
+      <stop offset="86%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="leftSlotClearMaskD" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="48" height="100%">
+      <rect x="0" y="0" width="48" height="100%" fill="#FFFFFF"/>
+      <g class="slot-1">
+        <rect x="0" y="-12" width="48" height="70" fill="url(#slotCutoutGradD)"/>
+      </g>
+      <g class="slot-2" transform="translate(0,-21)">
+        <rect x="0" y="16%" width="48" height="66" fill="url(#slotCutoutGradD)"/>
+      </g>
+      <g class="slot-3" transform="translate(0,-40)">
+        <rect x="0" y="32%" width="48" height="56" fill="url(#slotCutoutGradD)"/>
+      </g>
+      <g class="slot-4" transform="translate(0,-51)">
+        <rect x="0" y="48%" width="48" height="62" fill="url(#slotCutoutGradD)"/>
+      </g>
+      <g class="slot-5" transform="translate(0,-77)">
+        <rect x="0" y="64%" width="48" height="75" fill="url(#slotCutoutGradD)"/>
+      </g>
+      <g class="slot-6" transform="translate(0,-74)">
+        <rect x="0" y="80%" width="48" height="49" fill="url(#slotCutoutGradD)"/>
+      </g>
+    </mask>
   </defs>
 
   <style>
@@ -75,9 +98,15 @@
     .step-1 { animation: pawStep 5.4s ease-in-out infinite 0s; }
     .step-2 { animation: pawStep 5.4s ease-in-out infinite 1.2s; }
     .step-3 { animation: pawStep 5.4s ease-in-out infinite 2.4s; }
-    /* 左侧双路交错流星流光（匹配 y=0..860 长度） */
-    .stream-l1 { stroke-dasharray: 76 784; animation: meteorGlide 10.2s linear infinite; }
-    .stream-l2 { stroke-dasharray: 48 812; animation: meteorGlide 13.8s linear infinite -6.2s; }
+    /* 左侧双路慢速伴读流星（画面内 100% 严格 linear 匀速零加减速；仅在离屏换波瞬间切换下一波速度，97s × 67s 约 108 分钟不重复） */
+    .stream-l1 {
+      stroke-dasharray: 76 884;
+      animation: meteorGlidePink 97s linear infinite -7s;
+    }
+    .stream-l2 {
+      stroke-dasharray: 48 912;
+      animation: meteorGlideGold 67s linear infinite -25s;
+    }
 
     @keyframes breath {
       0%, 100% { opacity: 0.42; }
@@ -99,9 +128,23 @@
       0%, 100% { opacity: 0.25; }
       28%, 45% { opacity: 0.95; }
     }
-    @keyframes meteorGlide {
-      from { stroke-dashoffset: 860; }
-      to { stroke-dashoffset: 0; }
+    /* 紫粉流星 5 波不同匀速（14.6s / 24.3s / 17.5s / 25.2s / 15.5s；换速点 88+960k 均在离屏区，画面内绝对匀速） */
+    @keyframes meteorGlidePink {
+      0%   { stroke-dashoffset: 4888; }
+      15%  { stroke-dashoffset: 3928; }
+      40%  { stroke-dashoffset: 2968; }
+      58%  { stroke-dashoffset: 2008; }
+      84%  { stroke-dashoffset: 1048; }
+      100% { stroke-dashoffset: 88; }
+    }
+    /* 蓝金流星 5 波不同匀速（16.1s / 9.4s / 17.4s / 11.4s / 12.7s；换速点均在离屏区，画面内绝对匀速） */
+    @keyframes meteorGlideGold {
+      0%   { stroke-dashoffset: 4888; }
+      24%  { stroke-dashoffset: 3928; }
+      38%  { stroke-dashoffset: 2968; }
+      64%  { stroke-dashoffset: 2008; }
+      81%  { stroke-dashoffset: 1048; }
+      100% { stroke-dashoffset: 88; }
     }
     @media (prefers-reduced-motion: reduce) {
       .breath-1, .breath-2, .breath-3, .star-drift,
@@ -115,35 +158,40 @@
     /* 阅读列较矮时，隐藏部分挂件，避免互相挤压或压到输入框 */
     @media (max-height: 600px) { .slot-2, .slot-4, .slot-5 { display: none; } }
     @media (max-height: 360px) { .slot-3, .slot-6, .rail { display: none; } }
+    /* 超窄分屏下隐藏顶部两侧外扩装订线，避免碰到左右顶角挂件 */
+    @media (max-width: 460px) { .top-stitch { display: none; } }
+    /* 阅读列偏矮时隐藏右上短装订线，避免靠近右下角人物区域 */
+    @media (max-height: 460px) { .right-stitch { display: none; } }
   </style>
 
-  <!-- 左侧星轨 + 双路交错流星（底部预留 120px 避开输入框；pathLength="860" 保证流星长度动画在任意高度一致） -->
+  <!-- 左侧居中装订线（通过 leftSlotClearMaskD 在 6 组挂件处柔边镂空分段，完全不与挂件重叠；底部预留 120px 避开输入框） -->
+  <g class="rail" mask="url(#leftSlotClearMaskD)">
+    <g transform="translate(0,-120)">
+      <line x1="18" y1="170" x2="18" y2="100%" stroke="#9D82FF" stroke-width="0.85" stroke-linecap="round" stroke-dasharray="3.5 8.5" opacity="0.30"/>
+    </g>
+  </g>
+  <!-- 左侧双路错峰流星（置于挂件之前、无遮罩不断开，从挂件背后完整滑过；底部预留 120px 避开输入框） -->
   <g class="rail" transform="translate(0,-120)">
-    <line x1="10" y1="120" x2="10" y2="100%" stroke="url(#edgeFadeLeftD)" stroke-width="1.2"/>
     <line x1="10" y1="120" x2="10" y2="100%" stroke="url(#meteorPinkD)" stroke-width="1.8" stroke-linecap="round" pathLength="860" class="stream-l1"/>
-    <line x1="18" y1="120" x2="18" y2="100%" stroke="url(#meteorGoldD)" stroke-width="1.3" stroke-linecap="round" pathLength="860" class="stream-l2"/>
-  </g>
-  <!-- 伴行虚线轨（顶部留 50px，底部预留 160px） -->
-  <g class="rail" transform="translate(0,-160)">
-    <line x1="18" y1="210" x2="18" y2="100%" stroke="#9D82FF" stroke-width="0.7" stroke-dasharray="3 10" opacity="0.22"/>
+    <line x1="26" y1="120" x2="26" y2="100%" stroke="url(#meteorGoldD)" stroke-width="1.3" stroke-linecap="round" pathLength="860" class="stream-l2"/>
   </g>
 
-  <!-- 右侧仅保留右上极短渐隐角轨（y=0..100 结束，零线条触及人物） -->
-  <g transform="translate(-10,0)">
-    <line x1="100%" y1="0" x2="100%" y2="100" stroke="url(#edgeFadeCornerD)" stroke-width="1.2"/>
+  <!-- 右上极短渐隐装订线（置于右上四芒星图案正下方 x=W-16、y=46..166，不与右上图案重叠，亦零线条触及右下人物） -->
+  <g class="rail right-stitch" transform="translate(-16,0)">
+    <line x1="100%" y1="46" x2="100%" y2="166" stroke="url(#edgeFadeCornerD)" stroke-width="0.85" stroke-linecap="round" stroke-dasharray="3.5 8.5"/>
   </g>
 
-  <!-- 顶部居中极细星芒饰条 + 异瞳双点（固定像素尺寸，translate(-90,0) 实现水平居中） -->
-  <g transform="translate(-90,0)">
-    <svg x="50%" y="0" width="180" height="24" viewBox="0 0 240 32" preserveAspectRatio="xMidYMin meet">
-      <g opacity="0.48" class="breath-2">
-        <line x1="10" y1="12" x2="98" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
-        <line x1="10" y1="12" x2="98" y2="12" transform="translate(132,0)" stroke="url(#topFadeD)" stroke-width="1.1"/>
+  <!-- 顶部居中星芒图案 + 左右两侧独立装订线（width=360 保持 0.75 缩放比；装订线分列图案两侧 x=12..162 与 318.6..468.6，与图案留白 ~17px 零重叠） -->
+  <g transform="translate(-180,0)">
+    <svg x="50%" y="0" width="360" height="24" viewBox="0 0 480 32" preserveAspectRatio="xMidYMin meet">
+      <line class="top-stitch" x1="12" y1="12" x2="162" y2="12" stroke="url(#topFadeD)" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="4.7 11.3"/>
+      <line class="top-stitch" x1="12" y1="12" x2="162" y2="12" transform="translate(306.6,0)" stroke="url(#topFadeD)" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="4.7 11.3"/>
+      <g transform="translate(120,0)" opacity="0.56" class="breath-2">
         <path d="M 120,4 Q 121.6,10.4 128,12 Q 121.6,13.6 120,20 Q 118.4,13.6 112,12 Q 118.4,10.4 120,4 Z" fill="url(#sparkleGradD)"/>
         <circle cx="90" cy="12" r="1.8" fill="#FF759F"/>
         <circle cx="150" cy="12" r="1.8" fill="#F7C86A"/>
-        <circle cx="64" cy="12" r="1.1" fill="#C8B4FF" opacity="0.7"/>
-        <circle cx="176" cy="12" r="1.1" fill="#8BB8FF" opacity="0.7"/>
+        <circle cx="64" cy="12" r="1.1" fill="#C8B4FF" opacity="0.75"/>
+        <circle cx="176" cy="12" r="1.1" fill="#8BB8FF" opacity="0.75"/>
       </g>
     </svg>
   </g>
