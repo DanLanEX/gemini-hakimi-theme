@@ -5,6 +5,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Official%20API-100%25%20Native%20%C2%B7%20Zero%20Injection-6FE3B5?style=flat-square&labelColor=12111E" alt="100% Official Theme API" />
+    <a href="https://github.com/biTQ-m/awesome-antigravity-plugins"><img src="https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?style=flat-square&logo=google&logoColor=white" alt="Mentioned in Awesome Antigravity Plugins" /></a>
     <img src="https://img.shields.io/badge/Antigravity-Theme%20Plugin-9D82FF?style=flat-square" alt="Antigravity Theme Plugin" />
     <img src="https://img.shields.io/badge/Presets-3%20Pairs%20%C2%B7%206%20Themes-6E4EC9?style=flat-square" alt="3 Presets 6 Themes" />
     <img src="https://img.shields.io/badge/Contrast-WCAG%20AA-6FE3B5?style=flat-square&labelColor=12111E" alt="WCAG AA" />
