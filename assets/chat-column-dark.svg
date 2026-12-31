@@ -9,33 +9,34 @@
     5. 所有 CSS 动画均内置 @media (prefers-reduced-motion: reduce) 静态降级。
   -->
   <defs>
-    <!-- 左侧主星轨竖向渐隐（y=0..860 结束，刚好停在底部输入框上方） -->
-    <linearGradient id="edgeFadeLeftD" x1="0%" y1="0%" x2="0%" y2="100%">
+    <!-- 渐变修正：水平线或竖线的包围盒有一边为零，描边渐变使用线段的局部坐标 -->
+    <!-- 左侧主星轨与流星在组内从 y=120 延伸至 100%，随组上移 120px -->
+    <linearGradient id="edgeFadeLeftD" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
       <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
       <stop offset="10%" stop-color="#9D82FF" stop-opacity="0.34"/>
       <stop offset="50%" stop-color="#8BB8FF" stop-opacity="0.18"/>
       <stop offset="88%" stop-color="#9D82FF" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#9D82FF" stop-opacity="0"/>
     </linearGradient>
-    <!-- 右上极短渐隐角轨（y=0..140 结束，零线条触及人物） -->
-    <linearGradient id="edgeFadeCornerD" x1="0%" y1="0%" x2="0%" y2="100%">
+    <!-- 右上极短渐隐角轨（y=0..100 结束，零线条触及人物） -->
+    <linearGradient id="edgeFadeCornerD" gradientUnits="userSpaceOnUse" x1="100%" y1="0" x2="100%" y2="100">
       <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
       <stop offset="30%" stop-color="#9D82FF" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#9D82FF" stop-opacity="0"/>
     </linearGradient>
-    <!-- 顶部居中星芒横线渐隐 -->
-    <linearGradient id="topFadeD" x1="0%" y1="0%" x2="100%" y2="0%">
+    <!-- 顶部居中星芒横线渐隐，右段平移 132 个单位以复用完整渐变 -->
+    <linearGradient id="topFadeD" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="98" y2="12">
       <stop offset="0%" stop-color="#9D82FF" stop-opacity="0"/>
       <stop offset="50%" stop-color="#C8B4FF" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#8BB8FF" stop-opacity="0"/>
     </linearGradient>
     <!-- 左侧两路交错流星渐变（紫粉 + 蓝金） -->
-    <linearGradient id="meteorPinkD" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="meteorPinkD" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
       <stop offset="0%" stop-color="#FF759F" stop-opacity="0.15"/>
       <stop offset="50%" stop-color="#C8B4FF" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#FF759F" stop-opacity="0.75"/>
     </linearGradient>
-    <linearGradient id="meteorGoldD" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="meteorGoldD" gradientUnits="userSpaceOnUse" x1="18" y1="120" x2="18" y2="100%">
       <stop offset="0%" stop-color="#8BB8FF" stop-opacity="0.15"/>
       <stop offset="50%" stop-color="#8BB8FF" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#F7C86A" stop-opacity="0.82"/>
@@ -137,7 +138,7 @@
     <svg x="50%" y="0" width="180" height="24" viewBox="0 0 240 32" preserveAspectRatio="xMidYMin meet">
       <g opacity="0.48" class="breath-2">
         <line x1="10" y1="12" x2="98" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
-        <line x1="142" y1="12" x2="230" y2="12" stroke="url(#topFadeD)" stroke-width="1.1"/>
+        <line x1="10" y1="12" x2="98" y2="12" transform="translate(132,0)" stroke="url(#topFadeD)" stroke-width="1.1"/>
         <path d="M 120,4 Q 121.6,10.4 128,12 Q 121.6,13.6 120,20 Q 118.4,13.6 112,12 Q 118.4,10.4 120,4 Z" fill="url(#sparkleGradD)"/>
         <circle cx="90" cy="12" r="1.8" fill="#FF759F"/>
         <circle cx="150" cy="12" r="1.8" fill="#F7C86A"/>

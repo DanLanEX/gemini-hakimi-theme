@@ -9,29 +9,32 @@
     5. 所有 CSS 动画均内置 @media (prefers-reduced-motion: reduce) 静态降级。
   -->
   <defs>
-    <linearGradient id="edgeFadeLeftL" x1="0%" y1="0%" x2="0%" y2="100%">
+    <!-- 渐变修正：水平线或竖线的包围盒有一边为零，描边渐变使用线段的局部坐标 -->
+    <!-- 左侧主星轨与流星在组内从 y=120 延伸至 100%，随组上移 120px -->
+    <linearGradient id="edgeFadeLeftL" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
       <stop offset="0%" stop-color="#6E4EC9" stop-opacity="0"/>
       <stop offset="10%" stop-color="#6E4EC9" stop-opacity="0.28"/>
       <stop offset="50%" stop-color="#3F6FD9" stop-opacity="0.16"/>
       <stop offset="88%" stop-color="#6E4EC9" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#6E4EC9" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="edgeFadeCornerL" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="edgeFadeCornerL" gradientUnits="userSpaceOnUse" x1="100%" y1="0" x2="100%" y2="100">
       <stop offset="0%" stop-color="#6E4EC9" stop-opacity="0"/>
       <stop offset="30%" stop-color="#6E4EC9" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#6E4EC9" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="topFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
+    <!-- 顶部居中星芒横线渐隐，右段平移 132 个单位以复用完整渐变 -->
+    <linearGradient id="topFadeL" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="98" y2="12">
       <stop offset="0%" stop-color="#6E4EC9" stop-opacity="0"/>
       <stop offset="50%" stop-color="#7B5CD6" stop-opacity="0.62"/>
       <stop offset="100%" stop-color="#3F6FD9" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="meteorPinkL" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="meteorPinkL" gradientUnits="userSpaceOnUse" x1="10" y1="120" x2="10" y2="100%">
       <stop offset="0%" stop-color="#B83376" stop-opacity="0.12"/>
       <stop offset="50%" stop-color="#6E4EC9" stop-opacity="0.78"/>
       <stop offset="100%" stop-color="#B83376" stop-opacity="0.62"/>
     </linearGradient>
-    <linearGradient id="meteorGoldL" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="meteorGoldL" gradientUnits="userSpaceOnUse" x1="18" y1="120" x2="18" y2="100%">
       <stop offset="0%" stop-color="#3F6FD9" stop-opacity="0.12"/>
       <stop offset="50%" stop-color="#3F6FD9" stop-opacity="0.76"/>
       <stop offset="100%" stop-color="#9E6300" stop-opacity="0.68"/>
@@ -132,7 +135,7 @@
     <svg x="50%" y="0" width="180" height="24" viewBox="0 0 240 32" preserveAspectRatio="xMidYMin meet">
       <g opacity="0.44" class="breath-2">
         <line x1="10" y1="12" x2="98" y2="12" stroke="url(#topFadeL)" stroke-width="1.1"/>
-        <line x1="142" y1="12" x2="230" y2="12" stroke="url(#topFadeL)" stroke-width="1.1"/>
+        <line x1="10" y1="12" x2="98" y2="12" transform="translate(132,0)" stroke="url(#topFadeL)" stroke-width="1.1"/>
         <path d="M 120,4 Q 121.6,10.4 128,12 Q 121.6,13.6 120,20 Q 118.4,13.6 112,12 Q 118.4,10.4 120,4 Z" fill="url(#sparkleGradL)"/>
         <circle cx="90" cy="12" r="1.8" fill="#B83376"/>
         <circle cx="150" cy="12" r="1.8" fill="#9E6300"/>
